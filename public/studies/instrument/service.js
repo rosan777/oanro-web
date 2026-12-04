@@ -55,6 +55,20 @@ setInterval(() => {
   if (visible && !document.hidden && !motion.matches) show((step + 1) % states.length);
 }, 3600);
 show(0);
+// Without WebGL, show a still of the same model on the same themed background.
+function showStill() {
+  if (canvas.hidden) return;
+  canvas.hidden = true;
+  canvas.style.display = "none";
+  rotate.hidden = true;
+  document.querySelector("#part-label").hidden = true;
+  const image = new Image();
+  image.className = "still";
+  image.alt = t("Still image of the 3D model", "থ্রিডি মডেলের স্থির ছবি");
+  image.src = `stills/${Object.hasOwn(models, kind) ? kind : "systems"}.webp`;
+  canvas.after(image);
+}
+canvas.addEventListener("webglcontextlost", showStill);
 try {
   const T = await import("./three.module.min.js");
   const renderer = new T.WebGLRenderer({canvas, alpha:true, antialias:true});
@@ -317,7 +331,6 @@ try {
     "যন্ত্রাংশ টানলে সেটি সরে, গ্রিড টানলে দৃশ্য ঘোরে। Enter দিয়ে বেছে Shift ও তীর চিহ্ন দিয়ে সরান।"
   );
 } catch (error) {
-  canvas.hidden=true;
-  canvas.style.display="none";
+  showStill();
   console.warn("Service model renderer unavailable",error);
 }

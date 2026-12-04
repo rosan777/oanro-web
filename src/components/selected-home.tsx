@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { cookies } from "next/headers";
 import type { Product } from "@/lib/catalog";
 import type { TextKey } from "@/lib/site-content-data";
@@ -138,14 +139,17 @@ export async function SelectedHome({
               <div className="kicker">{text("home.eyebrow")}</div>
               <h1 data-finish="5" id="hero-headline" tabIndex={0} aria-live="off">
                 {phrases.map((phrase, i) => (
-                  <span key={i} aria-hidden={i !== 0}>
-                    {phrase.split(/\s+/).map((word, j) => (
-                      <b key={j}>
-                        {j ? " " : ""}
-                        {word}
-                      </b>
-                    ))}
-                  </span>
+                  <Fragment key={i}>
+                    {i ? " " : null}
+                    <span aria-hidden={i !== 0}>
+                      {phrase.split(/\s+/).map((word, j) => (
+                        <Fragment key={j}>
+                          {j ? " " : null}
+                          <b>{word}</b>
+                        </Fragment>
+                      ))}
+                    </span>
+                  </Fragment>
                 ))}
               </h1>
               <p>{text("home.lede")}</p>

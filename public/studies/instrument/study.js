@@ -100,7 +100,7 @@ dark.onchange = theme;
 syncAppearance();
 resetBooking();
 try{renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'})}catch{}
-function diagram(){el('fallback').hidden=false;el('fallback').replaceChildren();for(const [i,p] of parts.entries()){let b=document.createElement('button');b.textContent=p;b.onclick=()=>inspect(i);el('fallback').append(b)}el('anchor').hidden=true;for(const id of ['explodeLabel','turn','move','reset','hint'])el(id).hidden=true;inspect(selected)}
+function diagram(){const f=el('fallback'),still=new Image(),list=document.createElement('div');f.hidden=false;still.className='still';still.alt=bn?'বুকিং মডেলের স্থির ছবি':'Still image of the booking model';still.src='/studies/instrument/stills/booking.webp';list.className='still-parts';f.replaceChildren(still,list);for(const [i,p] of parts.entries()){let b=document.createElement('button');b.type='button';b.textContent=p;b.onclick=()=>inspect(i);list.append(b)}el('anchor').hidden=true;for(const id of ['explodeLabel','turn','move','reset','hint'])el(id).hidden=true;inspect(selected)}
 if(!renderer)diagram();else build();
 function build(){
  const scene=new T.Scene(), camera=new T.OrthographicCamera(), root=new T.Group();scene.add(root);
