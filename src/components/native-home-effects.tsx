@@ -13,7 +13,7 @@ export function NativeHomeEffects() {
     const applyTheme = () => {
       if (!theme) return;
       const mode = display.dataset.appearance || "system";
-      theme.value = mode[0].toUpperCase() + mode.slice(1);
+      theme.value = mode === "system" ? "Dark" : mode[0].toUpperCase() + mode.slice(1);
       theme.dispatchEvent(new Event("change"));
     };
     applyTheme();
@@ -30,11 +30,15 @@ export function NativeHomeEffects() {
     }, { signal });
 
     const modules = ["instrument/study", "studio-field", "home-final", "store-flow", "line-lift"];
-    void Promise.all(modules.map(name =>
-      import(/* webpackIgnore: true */ /* turbopackIgnore: true */ `/selected-home/home-assets/${name}-native.js`)
-    )).then(loaded => {
-      if (!signal.aborted) loaded.forEach(module => module.mount(root, signal));
-    }).catch(error => console.error("OANRO homepage interactions failed to start", error));
+    for (const name of modules) {
+      void import(/* webpackIgnore: true */ /* turbopackIgnore: true */ `/selected-home/home-assets/${name}-native.js`)
+        .then(module => {
+          if (signal.aborted) return;
+          module.mount(root, signal);
+          if (name === "instrument/study") applyTheme();
+        })
+        .catch(error => console.error(`OANRO could not start ${name}`, error));
+    }
     return () => {
       controller.abort();
       observer.disconnect();

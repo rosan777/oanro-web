@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import type { Product } from "@/lib/catalog";
 import type { TextKey } from "@/lib/site-content-data";
 import { NativeHomeEffects } from "./native-home-effects";
@@ -6,7 +7,7 @@ import { StoreObject } from "./store-object";
 
 const storeArt = [["154","Sunglasses"],["83","Shirt"],["101","Headphones"],["88","Sneakers"],["173","Bag"],["94","Watch"],["103","Speaker"],["159","Tablet"],["90","Trainers"],["175","Backpack"]] as const;
 
-export function SelectedHome({
+export async function SelectedHome({
   bn,
   text,
   showStore,
@@ -19,6 +20,7 @@ export function SelectedHome({
   products: Product[];
   featured: Product | null;
 }) {
+  const darkHome = (await cookies()).get("oanro-appearance")?.value !== "light";
   const headline = [text("home.line1"), text("home.line2")].join(" ").trim();
   const phrases = [
     headline,
@@ -42,7 +44,7 @@ export function SelectedHome({
   return (
     <>
       <link rel="stylesheet" href="/selected-home/native.css" precedence="oanro-home" />
-      <div className="selected-home intro-run" data-palette="1" data-v="1">
+      <div className={darkHome ? "selected-home intro-run dark" : "selected-home intro-run"} data-palette="1" data-v="1">
         <div id="studio-field" aria-hidden="true">
           <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
             <defs>

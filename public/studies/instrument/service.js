@@ -22,7 +22,7 @@ const systemTheme = matchMedia("(prefers-color-scheme: dark)");
 const appearanceRoot = parent.document.documentElement;
 function applyTheme() {
   const appearance = appearanceRoot.dataset.appearance || "system";
-  document.body.classList.toggle("dark", appearance === "dark" || (appearance === "system" && systemTheme.matches));
+  document.body.classList.toggle("dark", appearance === "dark" || (appearance === "system" && (parent.document.querySelector(".home-continuity") || systemTheme.matches)));
 }
 const themeObserver = new MutationObserver(applyTheme);
 themeObserver.observe(appearanceRoot, {attributes:true,attributeFilter:["data-appearance"]});

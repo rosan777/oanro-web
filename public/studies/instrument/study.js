@@ -81,9 +81,24 @@ function resetBooking(){stop();setStage(0);ready=true;el('status').textContent=t
 el('retry').onclick=()=>{stop();setStage(3);retry=true;el('status').textContent=tr("Retry R-041 \u2192 existing booking B-041. The service returns the saved result without reserving a second slot.");redraw()};
 el('part').onchange=e=>inspect(+e.target.value);
 el('explode').oninput=e=>{stop();amount=+e.target.value/100;inspect(3)};
-const appearance = new URLSearchParams(location.search).get("appearance");
-el("theme").value = appearance === "dark" ? "Dark" : appearance === "light" ? "Light" : "System";
-const dark=matchMedia('(prefers-color-scheme:dark)');function theme(){document.body.classList.toggle('dark',el('theme').value==='Dark'||(el('theme').value==='System'&&dark.matches))}el('theme').onchange=theme;dark.onchange=theme;theme();resetBooking();
+const appearanceRoot = parent.document.documentElement;
+const dark = matchMedia("(prefers-color-scheme:dark)");
+function theme() {
+  const mode = el("theme").value;
+  document.body.classList.toggle("dark", mode === "Dark" || (mode === "System" && (parent.document.querySelector(".home-continuity") || dark.matches)));
+}
+function syncAppearance() {
+  const mode = appearanceRoot.dataset.appearance || new URLSearchParams(location.search).get("appearance");
+  el("theme").value = mode === "dark" ? "Dark" : mode === "light" ? "Light" : "System";
+  theme();
+}
+const appearanceObserver = new MutationObserver(syncAppearance);
+appearanceObserver.observe(appearanceRoot, {attributes:true, attributeFilter:["data-appearance"]});
+window.addEventListener("pagehide", () => appearanceObserver.disconnect(), {once:true});
+el("theme").onchange = theme;
+dark.onchange = theme;
+syncAppearance();
+resetBooking();
 try{renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'})}catch{}
 function diagram(){el('fallback').hidden=false;el('fallback').replaceChildren();for(const [i,p] of parts.entries()){let b=document.createElement('button');b.textContent=p;b.onclick=()=>inspect(i);el('fallback').append(b)}el('anchor').hidden=true;for(const id of ['explodeLabel','turn','move','reset','hint'])el(id).hidden=true;inspect(selected)}
 if(!renderer)diagram();else build();

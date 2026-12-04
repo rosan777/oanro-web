@@ -65,6 +65,7 @@
 
 html[data-appearance] {
   color-scheme: light dark;
+  background-color: var(--print-paper);
   --print-paper: light-dark(#f7f7f2,#1f2024);
   --print-ink: light-dark(#202a30,#fbfaf7);
   --print-tone: light-dark(#566068,#b6b6bb);
@@ -575,4 +576,15 @@ html[data-appearance=dark] {color-scheme:dark}
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   [data-motion=running] :where(button:not(:disabled),a.o-button,a.button,a.btn,a.v2-btn,.service-model>a):hover {translate:0 -2px;}
   [data-motion=running] :where(button:not(:disabled),a.o-button,a.button,a.btn,a.v2-btn,.service-model>a) {transition-property:color,background-color,border-color,translate;transition-duration:.16s;}
+}
+
+html[data-appearance=system]:has(.home-continuity) {color-scheme:dark}
+.o #main-content.home-continuity #studio .v2-chips span {
+  background:var(--print-paper);
+  color:var(--print-ink);
+  border-color:var(--print-tone);
+}
+.o #main-content.home-continuity #studio .v2-chips span:hover {
+  background:var(--print-ink);
+  color:var(--print-paper);
 }
