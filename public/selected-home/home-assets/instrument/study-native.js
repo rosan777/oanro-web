@@ -267,7 +267,7 @@ function build(){
  canvas.onlostpointercapture=()=>drag=null;
  el('turn').onclick=()=>{yaw+=.35;schedule()};el('move').onclick=()=>{let p=units[selected].position;moveUnit(selected,home[selected][0]+(p.x===home[selected][0]?.48:0),p.z)};
  el('reset').onclick=()=>{showLid(false);home.forEach((p,i)=>units[i].position.set(...p));yaw=.16;pitch=.46;wire();resetBooking()};
- canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();visible=false;cancelAnimationFrame(raf);canvas.hidden=true;terminal.hidden=true;lidButton.hidden=true;redraw=()=>{};diagram()});resize()
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();visible=false;cancelAnimationFrame(raf);canvas.hidden=true;canvas.style.display='none';terminal.hidden=true;lidButton.hidden=true;redraw=()=>{};diagram()});resize()
 }
 
 signal.addEventListener("abort",()=>clearTimeout(timer),{once:true});
