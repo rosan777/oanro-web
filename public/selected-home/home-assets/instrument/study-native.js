@@ -206,7 +206,7 @@ function build(){
  function curve(a,b){let p=point(a),q=point(b);let mid=p.clone().lerp(q,.48);mid.x+=.25;return new T.CatmullRomCurve3([p,mid,q])}
  function wire(){for(let m of cables){scene.remove(m);m.geometry.dispose()}cables.length=0;for(let [a,b] of pairs){let m=new T.Mesh(new T.TubeGeometry(curve(a,b),22,.025,7,false),black);scene.add(m);cables.push(m)}}wire();
  const bead=mesh(scene,new T.SphereGeometry(.071,18,12),light(colors[0]),0,0,0);
- const anchor=new T.Vector3(),target=new T.Vector3(0,.55,0);let raf=0,last=0,visible=true,stamp='',drag=null;
+ const anchor=new T.Vector3(),target=new T.Vector3(0,.55,0);let raf=0,last=0,visible=true,stamp='',drag=null,compiled=typeof renderer.compileAsync!=='function';
  const lidButton=el('lid-view');lidButton.hidden=false;
  function showLid(back){
    laptop.rotation.y=.29+(back?Math.PI:0);
@@ -231,7 +231,7 @@ function build(){
  }
  let arrival=performance.now();
  area.addEventListener('studio-arrival',()=>{arrival=performance.now();schedule()});
- function schedule(){if(!raf&&visible&&!document.hidden)raf=requestAnimationFrame(render)}redraw=schedule;
+ function schedule(){if(!raf&&visible&&compiled&&!document.hidden)raf=requestAnimationFrame(render)}redraw=schedule;
  function render(t){raf=0;let dt=Math.min(.08,(t-last)/1000);last=t;let age=Math.max(0,(pausedAt??t)-epoch)/1000;
  const entering=integrated&&!reduced.matches&&t-arrival<1300;
  units.forEach((u,i)=>{const v=entering?1-T.MathUtils.smoothstep(t-arrival,300+i*105,850+i*105):0;u.position.y=.32*v});
@@ -277,7 +277,11 @@ function build(){
    el('status').textContent=document.documentElement.lang==='bn'?'এখানে সরানোর জায়গা নেই। আগে পাশের অংশটা টেনে সরান।':`No room to move the ${parts[selected]} here. Drag a nearby component away first.`;
  };
  el('reset').onclick=()=>{showLid(false);home.forEach((p,i)=>units[i].position.set(...p));yaw=.16;pitch=.46;wire();resetBooking()};
- canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(signal.aborted)return;visible=false;cancelAnimationFrame(raf);canvas.hidden=true;canvas.style.display='none';terminal.hidden=true;lidButton.hidden=true;redraw=()=>{};diagram()});resize()
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(signal.aborted)return;visible=false;cancelAnimationFrame(raf);canvas.hidden=true;canvas.style.display='none';terminal.hidden=true;lidButton.hidden=true;redraw=()=>{};diagram()});resize();
+ // The graphics driver prepares the model's shaders in the background before the first frame, instead of
+ // holding up the page while it does. Model, materials, shadows and resolution are unchanged. The
+ // entrance starts when the first frame can be drawn; after 4 s it starts anyway.
+ if(!compiled){let done=false;const go=()=>{if(done||signal.aborted)return;done=true;compiled=true;arrival=performance.now();schedule()};renderer.compileAsync(scene,camera).then(go,go);setTimeout(go,4000)}
 }
 
 signal.addEventListener("abort",()=>clearTimeout(timer),{once:true});
