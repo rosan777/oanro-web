@@ -38,6 +38,14 @@ function copyFor(
     : { name: collection.name, headline: collection.headline, description: collection.description };
 }
 
+/** Headline and description as one line, without doubling the headline's own full stop ("discovery.. A"). */
+function introLine(copy: { headline?: string | null; description?: string | null }) {
+  const headline = copy.headline?.trim();
+  const description = copy.description?.trim();
+  if (!headline || !description) return headline || description || "";
+  return /[.!?।]$/.test(headline) ? `${headline} ${description}` : `${headline}. ${description}`;
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { collection: slug } = await params;
   const data = await load(slug);
@@ -49,9 +57,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const fallback = bn
     ? `OANRO থেকে ${copy.name} অনলাইনে কিনুন। ছবি, সাইজ ও বিস্তারিত দেখুন, সারা বাংলাদেশে ডেলিভারি।`
     : `Shop ${copy.name} online from OANRO. See photos, sizes and details, with delivery across Bangladesh.`;
-  const description = (
-    [copy.headline, copy.description].filter(Boolean).join(". ") || fallback
-  ).slice(0, 158);
+  const description = (introLine(copy) || fallback).slice(0, 158);
   const path = `/${data.collection.slug}`;
   const image =
     data.items.find(p => p.image)?.image ||
@@ -130,7 +136,7 @@ export default async function CategoryPage({ params }: Props) {
           <h1>
             <mark>{copy.name}</mark>
           </h1>
-          <p>{[copy.headline, copy.description].filter(Boolean).join(". ")}</p>
+          <p>{introLine(copy)}</p>
         </div>
         <span className="o-banner-flower" aria-hidden="true">
           ✳
