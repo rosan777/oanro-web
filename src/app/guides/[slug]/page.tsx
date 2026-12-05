@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "@/components/locale-link";
 import { JsonLd } from "@/components/json-ld";
@@ -7,15 +7,28 @@ import { requestLocale } from "@/lib/request-locale";
 import { localePath } from "@/lib/locale-path";
 import { absoluteUrl } from "@/lib/seo";
 type Props = { params: Promise<{ slug: string }> };
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(
+  { params }: Props,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const { slug } = await params;
   const g = (await getSiteContent()).guides.find(x => x.slug === slug);
   if (!g) return { title: "Not available", robots: { index: false } };
   const { locale } = await requestLocale();
+  const page = { title: g.title[locale], description: g.summary[locale] };
+  // Keep the site's share picture and page address (og:image, og:url) and give X/Twitter the guide's own title.
+  const { openGraph, twitter } = await parent;
   return {
-    title: g.title[locale],
-    description: g.summary[locale],
-    openGraph: { type: "article", title: g.title[locale], description: g.summary[locale] },
+    ...page,
+    openGraph: {
+      url: openGraph?.url,
+      images: openGraph?.images,
+      siteName: openGraph?.siteName,
+      locale: openGraph?.locale,
+      type: "article",
+      ...page,
+    },
+    twitter: { ...twitter, ...page },
   };
 }
 export default async function GuidePage({ params }: Props) {
