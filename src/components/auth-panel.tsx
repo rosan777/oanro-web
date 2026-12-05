@@ -70,7 +70,7 @@ export function AuthPanel({
             ? "এখন পাঠানো যায়নি। এক মিনিট পরে আবার চেষ্টা করুন।"
             : "Couldn't send it right now. Please try again in a minute."
           : bn
-            ? "যাচাই বাকি থাকলে নতুন লিংক পাঠানো হয়েছে। inbox ও spam ফোল্ডার দেখুন।"
+            ? "যাচাই বাকি থাকলে নতুন লিংক পাঠানো হয়েছে। ইনবক্স ও স্প্যাম ফোল্ডার দেখুন।"
             : "If this address still needs verifying, a new link is on its way. Check your inbox and spam folder.",
       );
     } catch {
@@ -134,7 +134,7 @@ export function AuthPanel({
         await authClient.requestPasswordReset({ email, redirectTo: "/reset-password" });
         setMessage(
           bn
-            ? "অ্যাকাউন্ট থাকলে reset নির্দেশনা ইমেইলে যাবে।"
+            ? "অ্যাকাউন্ট থাকলে পাসওয়ার্ড বদলানোর নির্দেশনা ইমেইলে যাবে।"
             : "If the account exists, reset instructions will be emailed.",
         );
       } else if (mode === "reset") {
@@ -145,10 +145,10 @@ export function AuthPanel({
         setMessage(
           result.error
             ? bn
-              ? "লিংকটি ব্যবহার করা যায়নি। নতুন reset link নিন।"
+              ? "লিংকটি ব্যবহার করা যায়নি। পাসওয়ার্ড বদলানোর নতুন লিংক নিন।"
               : "Unable to reset. Request a new reset link."
             : bn
-              ? "Password বদলেছে। এখন sign in করুন।"
+              ? "পাসওয়ার্ড বদলেছে। এখন সাইন ইন করুন।"
               : "Password changed. You can now sign in.",
         );
       } else if (mode === "signup") {
@@ -164,14 +164,14 @@ export function AuthPanel({
         setMessage(
           badDomain
             ? bn
-              ? "এই ইমেইলের domain-এ মেইল পৌঁছায় না। বানান যাচাই করুন।"
+              ? "এই ইমেইলের ডোমেইনে মেইল পৌঁছায় না। বানান যাচাই করুন।"
               : "This email's domain can't receive mail. Please check the spelling."
             : result.error
               ? bn
-                ? "অ্যাকাউন্ট তৈরি করা যায়নি। তথ্য যাচাই করুন অথবা sign in/reset ব্যবহার করুন।"
+                ? "অ্যাকাউন্ট তৈরি করা যায়নি। তথ্য যাচাই করুন, অথবা সাইন ইন করুন বা পাসওয়ার্ড বদলান।"
                 : "Unable to create account. Check your details or use sign in/password reset."
               : bn
-                ? "ইমেইলের verification link খুলে তারপর sign in করুন।"
+                ? "ইমেইলের যাচাইয়ের লিংক খুলে তারপর সাইন ইন করুন।"
                 : "Open the verification link in your email, then sign in.",
         );
         if (!result.error) awaitVerification(email);
@@ -183,13 +183,13 @@ export function AuthPanel({
             awaitVerification(email);
             setMessage(
               bn
-                ? "আপনার ইমেইল এখনো যাচাই হয়নি। নতুন যাচাইয়ের লিংক পাঠানো হয়েছে, inbox ও spam দেখুন।"
+                ? "আপনার ইমেইল এখনো যাচাই হয়নি। নতুন যাচাইয়ের লিংক পাঠানো হয়েছে, ইনবক্স ও স্প্যাম দেখুন।"
                 : "Your email isn't verified yet. We sent a new verification link: check your inbox and spam folder.",
             );
           } else
             setMessage(
               bn
-                ? "Sign in হয়নি। তথ্য ও email verification যাচাই করুন।"
+                ? "সাইন ইন হয়নি। তথ্য দেখুন, আর ইমেইল যাচাই হয়েছে কি না দেখুন।"
                 : "Sign in failed. Check your details and email verification.",
             );
         } else if (
@@ -219,12 +219,12 @@ export function AuthPanel({
       const result = await authClient.signIn.social({
         provider: "google",
         callbackURL: next,
-        errorCallbackURL: "/sign-in",
+        errorCallbackURL: bn ? "/bn/sign-in" : "/sign-in",
       });
       if (result.error)
         setMessage(
           bn
-            ? "Google sign in হয়নি। আবার চেষ্টা করুন।"
+            ? "Google দিয়ে সাইন ইন হয়নি। আবার চেষ্টা করুন।"
             : "Google sign in failed. Please try again.",
         );
     } catch {
@@ -240,7 +240,7 @@ export function AuthPanel({
         <p>
           {backup
             ? bn
-              ? "আপনার সেভ করা backup code-গুলোর একটি লিখুন।"
+              ? "আপনার সেভ করা ব্যাকআপ কোডগুলোর একটি লিখুন।"
               : "Enter one of the backup codes you saved."
             : bn
               ? "Authenticator অ্যাপে OANRO-র ৬ সংখ্যার কোডটি লিখুন।"
@@ -248,7 +248,7 @@ export function AuthPanel({
         </p>
         <form method="post" onSubmit={verifyCode}>
           <label>
-            {backup ? "Backup code" : bn ? "৬ সংখ্যার কোড" : "6-digit code"}
+            {backup ? (bn ? "ব্যাকআপ কোড" : "Backup code") : bn ? "৬ সংখ্যার কোড" : "6-digit code"}
             <input
               key={String(backup)}
               name="code"
@@ -287,7 +287,7 @@ export function AuthPanel({
                 ? "অ্যাপের কোড ব্যবহার করুন"
                 : "Use the app code"
               : bn
-                ? "ফোন নেই? Backup code ব্যবহার করুন"
+                ? "ফোন নেই? ব্যাকআপ কোড ব্যবহার করুন"
                 : "No phone? Use a backup code"}
           </button>
           <button
@@ -314,10 +314,10 @@ export function AuthPanel({
             : "Create account"
           : mode === "forgot" || mode === "reset"
             ? bn
-              ? "Password reset"
+              ? "পাসওয়ার্ড বদলান"
               : "Reset password"
             : bn
-              ? "OANRO-তে sign in"
+              ? "OANRO-তে সাইন ইন"
               : "Sign in to OANRO"}
       </h1>
       <form method="post" ref={formRef} onSubmit={submit}>
@@ -420,7 +420,7 @@ export function AuthPanel({
               : "Please wait…"
             : mode === "login"
               ? bn
-                ? "Sign in"
+                ? "সাইন ইন"
                 : "Sign in"
               : mode === "signup"
                 ? bn
@@ -433,7 +433,7 @@ export function AuthPanel({
       </form>
       {google && mode === "login" && (
         <button className="button" disabled={busy} onClick={googleLogin}>
-          {bn ? "Google দিয়ে sign in" : "Continue with Google"}
+          {bn ? "Google দিয়ে সাইন ইন" : "Continue with Google"}
         </button>
       )}
       {google && mode === "login" && (
@@ -464,7 +464,9 @@ export function AuthPanel({
               }}
             >
               {x === "login"
-                ? "Sign in"
+                ? bn
+                  ? "সাইন ইন"
+                  : "Sign in"
                 : x === "signup"
                   ? bn
                     ? "নতুন অ্যাকাউন্ট"
@@ -514,7 +516,7 @@ export function SignOut() {
             const result = await authClient.signOut();
             if (result.error) setFailed(true);
             else {
-              router.replace("/sign-in");
+              router.replace(locale === "bn" ? "/bn/sign-in" : "/sign-in");
               router.refresh();
             }
           } catch {
