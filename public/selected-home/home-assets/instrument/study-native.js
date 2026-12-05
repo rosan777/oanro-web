@@ -221,13 +221,13 @@ function build(){
    const origin=units[id].position;
    const dx=T.MathUtils.clamp(x,-2.9,2.9)-origin.x,dz=T.MathUtils.clamp(z,-2,2)-origin.z;
    const length=dx*dx+dz*dz;
-   if(!length)return;
+   if(!length)return false;
    for(const [i,other] of units.entries()){
      if(i===id)continue;
      const t=T.MathUtils.clamp(((other.position.x-origin.x)*dx+(other.position.z-origin.z)*dz)/length,0,1);
-     if(Math.hypot(origin.x+t*dx-other.position.x,origin.z+t*dz-other.position.z)<radii[id]+radii[i]+.03)return;
+     if(Math.hypot(origin.x+t*dx-other.position.x,origin.z+t*dz-other.position.z)<radii[id]+radii[i]+.03)return false;
    }
-   origin.x+=dx;origin.z+=dz;wire();schedule()
+   origin.x+=dx;origin.z+=dz;wire();schedule();return true
  }
  let arrival=performance.now();
  area.addEventListener('studio-arrival',()=>{arrival=performance.now();schedule()});
@@ -265,7 +265,17 @@ function build(){
  canvas.onpointerdown=e=>{cast(e);let hit=ray.intersectObjects(units,true)[0]?.object;while(hit&&hit.userData.unit===undefined)hit=hit.parent;const id=hit?.userData.unit;if(id!==undefined)inspect(id);drag={id,x:e.clientX,y:e.clientY,at:ground(),origin:id===undefined?null:units[id].position.clone()};canvas.setPointerCapture(e.pointerId)};
  canvas.onpointermove=e=>{if(!drag)return;if(drag.id===undefined){yaw-=(e.clientX-drag.x)*.009;pitch=T.MathUtils.clamp(pitch+(e.clientY-drag.y)*.006,.24,1.15);drag.x=e.clientX;drag.y=e.clientY}else{cast(e);let at=ground();if(!at||!drag.at)return;let p=drag.origin.clone().add(at.sub(drag.at));moveUnit(drag.id,p.x,p.z)}schedule()};
  canvas.onlostpointercapture=()=>drag=null;
- el('turn').onclick=()=>{yaw+=.35;schedule()};el('move').onclick=()=>{let p=units[selected].position;moveUnit(selected,home[selected][0]+(p.x===home[selected][0]?.48:0),p.z)};
+ el('turn').onclick=()=>{yaw+=.35;schedule()};el('move').onclick=()=>{
+   // Away from its place: put it back. At its place: try a few nearby spots, since some units have a neighbour on one side.
+   // If nothing fits, say so instead of doing nothing.
+   let p=units[selected].position,h=home[selected];
+   if(Math.hypot(p.x-h[0],p.z-h[2])>.01){if(moveUnit(selected,h[0],h[2]))return}
+   else for(const s of [.48,.34])for(const [x,z] of [[1,0],[-1,0],[0,1],[0,-1],[.7,.7],[-.7,.7],[.7,-.7],[-.7,-.7]]){
+     const cx=T.MathUtils.clamp(h[0]+x*s,-2.9,2.9),cz=T.MathUtils.clamp(h[2]+z*s,-2,2);
+     if(Math.hypot(cx-h[0],cz-h[2])>=.2&&moveUnit(selected,cx,cz))return;
+   }
+   el('status').textContent=document.documentElement.lang==='bn'?'এখানে সরানোর জায়গা নেই। আগে পাশের অংশটা টেনে সরান।':`No room to move the ${parts[selected]} here. Drag a nearby component away first.`;
+ };
  el('reset').onclick=()=>{showLid(false);home.forEach((p,i)=>units[i].position.set(...p));yaw=.16;pitch=.46;wire();resetBooking()};
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();visible=false;cancelAnimationFrame(raf);canvas.hidden=true;canvas.style.display='none';terminal.hidden=true;lidButton.hidden=true;redraw=()=>{};diagram()});resize()
 }
