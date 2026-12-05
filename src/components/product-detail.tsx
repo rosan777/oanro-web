@@ -251,6 +251,7 @@ export default function ProductDetail({
                 />
               ) : (
                 <ProductPhoto
+                  priority
                   position={product.position}
                   image={picked?.image ?? product.image}
                   label={

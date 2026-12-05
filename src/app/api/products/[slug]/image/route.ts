@@ -6,6 +6,7 @@ import {
 import { catalogDb } from "@/lib/store-products";
 import { imageData } from "@/lib/pulse-thumbnail";
 import { slugPattern } from "@/lib/product-input";
+import { imageCacheControl } from "@/lib/image-cache";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 // Serves owner-uploaded photos for published products only. URLs carry ?v=<updatedAt> so caching is safe.
@@ -52,7 +53,7 @@ export async function GET(request: Request, context: { params: Promise<{ slug: s
         ...headers,
         "Content-Type": match[1],
         "Content-Length": String(bytes.length),
-        "Cache-Control": "public, max-age=300",
+        "Cache-Control": imageCacheControl(request),
       },
     });
   } catch {

@@ -2,10 +2,11 @@ import { activeCampaignImage } from "@/lib/campaign-store";
 import { catalogDb } from "@/lib/store-products";
 import { imageData } from "@/lib/pulse-thumbnail";
 import { slugPattern } from "@/lib/product-input";
+import { imageCacheControl } from "@/lib/image-cache";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 // Serves owner-uploaded photos for running campaigns only. URLs carry ?v=<updatedAt> so caching is safe.
-export async function GET(_request: Request, context: { params: Promise<{ slug: string }> }) {
+export async function GET(request: Request, context: { params: Promise<{ slug: string }> }) {
   const { slug } = await context.params;
   const headers = {
     "X-Content-Type-Options": "nosniff",
@@ -35,7 +36,7 @@ export async function GET(_request: Request, context: { params: Promise<{ slug: 
         ...headers,
         "Content-Type": match[1],
         "Content-Length": String(bytes.length),
-        "Cache-Control": "public, max-age=300",
+        "Cache-Control": imageCacheControl(request),
       },
     });
   } catch {

@@ -43,11 +43,14 @@ export function ProductPhoto({
   label,
   className = "",
   image,
+  priority = false,
 }: {
   position: string;
   label: string;
   className?: string;
   image?: string | null;
+  /** The main photo at the top of a product page: load it straight away instead of lazily. */
+  priority?: boolean;
 }) {
   // Owner photos are same-origin URLs built by the server (/api/products/<slug>/image); otherwise use the sample sprite.
   // Real photos are a real <img> (with alt text) so Google Images and Shopping can index them; samples stay a CSS sprite.
@@ -55,7 +58,13 @@ export function ProductPhoto({
     return (
       <div className={`product-photo has-photo ${className}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={image} alt={label} loading="lazy" decoding="async" />
+        <img
+          src={image}
+          alt={label}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : undefined}
+          decoding="async"
+        />
       </div>
     );
   return (
