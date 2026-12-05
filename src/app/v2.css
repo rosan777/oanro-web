@@ -205,34 +205,8 @@ html[lang="bn"] .v2-h3 {
   letter-spacing: 0.22em;
   font-weight: 700;
 }
-.nav-group > button {
-  color: #b7bcb8;
-  font-size: 0.92rem;
-}
-.nav-group > button:hover,
-.nav-group > button[aria-expanded="true"] {
-  color: var(--glow);
-}
 .site-header .icon-button:hover {
   border-color: #2a2f33;
-}
-.site-header .language-switch {
-  border-color: #2a2f33;
-}
-.site-header .language-switch button[aria-pressed="true"] {
-  background: #edede6;
-  color: var(--space);
-}
-.site-header .bag-count {
-  background: var(--glow);
-  color: var(--space);
-  font-weight: 700;
-}
-.mega-menu {
-  background: var(--space);
-  color: #edede6;
-  border-color: var(--edge);
-  box-shadow: 0 24px 50px rgb(0 0 0 / 0.45);
 }
 .mega-intro p {
   color: var(--ink-soft);
@@ -421,19 +395,6 @@ html[lang="bn"] .v2-h3 {
   width: max-content;
   animation: v2-marquee 40s linear infinite;
 }
-.v2-chips-row {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 10px;
-  padding-right: 10px;
-  font-size: 0.88rem;
-}
-.v2-chips-row span {
-  background: #fff;
-  border-radius: 12px;
-  padding: 0.6rem 0.9rem;
-  white-space: nowrap;
-}
 @keyframes v2-marquee {
   to {
     transform: translateX(-50%);
@@ -443,13 +404,6 @@ html[lang="bn"] .v2-h3 {
   .v2-marquee-track {
     animation: none;
     width: auto;
-  }
-  .v2-marquee-track .v2-chips-row {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .v2-marquee-track .v2-chips-row[aria-hidden] {
-    display: none;
   }
   .v2-marquee {
     mask-image: none;
@@ -475,9 +429,6 @@ html[lang="bn"] .v2-h3 {
   }
   .v2-marquee {
     margin-top: 1.2rem;
-  }
-  .v2-chips-row {
-    font-size: 0.82rem;
   }
   .v2-shop-head {
     margin-top: 2.25rem;
@@ -522,14 +473,6 @@ html[lang="bn"] .v2-h3 {
   background: var(--brand);
   border-color: var(--brand);
   color: #fff;
-}
-.v2-chips-row .is-bkash {
-  color: #be185d;
-  font-weight: 600;
-}
-.v2-chips-row .is-nagad {
-  color: #c2410c;
-  font-weight: 600;
 }
 .v2-shop-head {
   display: flex;
@@ -1055,12 +998,6 @@ html[lang="bn"] .v2-h3 {
   text-transform: uppercase;
   line-height: 1;
 }
-.v2-value-bn {
-  margin-top: 0.4rem;
-  font-family: var(--font-bangla), sans-serif;
-  font-size: 1.1rem;
-  color: #8e948f;
-}
 .v2-value-panel p {
   font-size: 1.15rem;
   line-height: 1.65;
@@ -1284,40 +1221,6 @@ html[lang="bn"] .home-faq h2 {
 }
 
 /* ---------- Footer, cookie notice, floating help ---------- */
-.site-footer {
-  background: var(--space);
-}
-.site-footer .brand {
-  letter-spacing: 0.2em;
-}
-.cookie-notice {
-  position: fixed;
-  left: 1.5rem;
-  bottom: 1.5rem;
-  z-index: 60;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-  max-width: 520px;
-  padding: 1.1rem;
-  border-radius: 18px;
-  background: var(--space);
-  color: #edede6;
-  box-shadow: 0 16px 40px rgb(0 0 0 / 0.3);
-}
-.cookie-notice p {
-  flex: 1 1 240px;
-  font-size: 0.88rem;
-  line-height: 1.5;
-}
-.cookie-notice a {
-  color: var(--glow);
-}
-.cookie-notice > div {
-  display: flex;
-  gap: 0.5rem;
-}
 .floating-help {
   position: fixed;
   left: 1.5rem;
@@ -1376,11 +1279,6 @@ html[lang="bn"] .home-faq h2 {
   }
 }
 @media (max-width: 767px) {
-  .cookie-notice {
-    left: 0.75rem;
-    right: 0.75rem;
-    bottom: 5rem;
-  }
   .floating-help {
     left: 0.9rem;
     right: 0.9rem;
@@ -1926,11 +1824,6 @@ html[lang="bn"] .pc-title {
     width: 22px;
     height: 22px;
   }
-  .site-header .language-switch button {
-    min-height: 32px;
-    padding: 0.4rem 0.6rem;
-    font-size: 0.78rem;
-  }
 
   /* Hero: stacked full-width buttons; the second one gets a solid fill so it stays readable over the light curve. */
   .v2-hero .v2-actions {
@@ -2112,10 +2005,6 @@ html[lang="bn"] .pc-title {
   }
 
   /* Shorter header. */
-  .site-header .header-row {
-    min-height: 56px;
-    gap: 0.5rem;
-  }
   .site-header .brand img {
     width: 28px;
     height: 28px;
@@ -2127,10 +2016,6 @@ html[lang="bn"] .pc-title {
   .site-header .header-actions .icon-button svg {
     width: 20px;
     height: 20px;
-  }
-  .site-header .language-switch button {
-    min-height: 30px;
-    padding: 0.35rem 0.55rem;
   }
 
   /* "We are OANRO": smaller orbit, centred text under it. */
@@ -2181,9 +2066,6 @@ html[lang="bn"] .pc-title {
   }
 
   /* Shorter footer: two link columns side by side, less padding. */
-  .site-footer {
-    padding-top: 2rem;
-  }
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem 1rem;
@@ -2198,9 +2080,6 @@ html[lang="bn"] .pc-title {
   }
   .footer-col a {
     min-height: 38px;
-  }
-  .site-footer .footer-bottom {
-    padding-block: 0.9rem;
   }
 }
 @media (max-width: 640px) and (prefers-reduced-motion: reduce) {
@@ -3139,9 +3018,6 @@ dialog.privacy-center .pc-text a:focus-visible {
 }
 
 /* ---------- 6. Small feedback: bag count pops, "Added ✓" on the button ---------- */
-.bag-count {
-  animation: bag-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
-}
 @keyframes bag-pop {
   0% {
     transform: scale(0.4);
@@ -3486,7 +3362,6 @@ dialog.privacy-center .pc-text a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .v2-mask,
   .v2-mock,
-  .bag-count,
   .added-tick {
     animation: none;
   }
@@ -3636,64 +3511,11 @@ dialog.privacy-center .pc-text a:focus-visible {
 }
 
 /* ---------- 23. Skeleton loaders ---------- */
-.skeleton-page {
-  padding-block: 2.5rem 4rem;
-}
 .sk {
   border-radius: 10px;
   background: linear-gradient(90deg, #ecebe5 25%, #f6f5f0 50%, #ecebe5 75%);
   background-size: 200% 100%;
   animation: sk-shimmer 1.3s linear infinite;
-}
-.sk-title {
-  height: 42px;
-  width: min(420px, 80%);
-  margin-bottom: 1rem;
-}
-.sk-line {
-  height: 14px;
-  width: min(560px, 100%);
-  margin-bottom: 0.6rem;
-}
-.sk-short {
-  width: min(240px, 55%);
-}
-.sk-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 18px;
-  margin-top: 2rem;
-}
-.sk-card {
-  display: grid;
-  gap: 0.5rem;
-}
-.sk-photo {
-  aspect-ratio: 1;
-  border-radius: 18px;
-}
-.sk-product {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2.5rem;
-}
-.sk-gallery {
-  aspect-ratio: 1;
-  border-radius: 22px;
-}
-.sk-button {
-  height: 48px;
-  width: 220px;
-  margin-top: 1.5rem;
-  border-radius: 999px;
-}
-@media (max-width: 767px) {
-  .sk-product {
-    grid-template-columns: 1fr;
-  }
-  .sk-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 @keyframes sk-shimmer {
   from {
@@ -3813,10 +3635,6 @@ dialog.privacy-center .pc-text a:focus-visible {
 
 /* ---------- 26. Menus grow from their button ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  .mega-menu:not([hidden]) {
-    transform-origin: top center;
-    animation: grow-down 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
   .lang-list {
     transform-origin: top right;
     animation: grow-down 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -3875,7 +3693,6 @@ dialog.privacy-center .pc-text a:focus-visible {
 /* 1. Reading text: 16px (long text 17px). */
 .section-heading p:not(.eyebrow),
 .highlight-copy > p:not(.eyebrow),
-.about-grid p,
 .product-information > p:not(.eyebrow),
 .campaign-copy > p:not(.eyebrow),
 .card-copy p,
@@ -3886,8 +3703,6 @@ dialog.privacy-center .pc-text a:focus-visible {
 .mega-intro p,
 .detail-story p,
 .inquiry-about,
-.contact-pending,
-.opening-brand > div > p:last-child,
 .legal-page p,
 .v2-contact p,
 .v2-tile p,
@@ -3965,121 +3780,11 @@ dialog.privacy-center .pc-text a:focus-visible {
 
 /* ============================================================ Round 3: A–D features ============================================================ */
 /* 32. Category filters */
-.cb-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1.25rem;
-  margin: 1.5rem 0 0.5rem;
-  padding: 0.9rem 1rem;
-  border: 1px solid #e3e1da;
-  border-radius: 16px;
-  background: #fff;
-}
-.cb-check {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.95rem;
-  min-height: 24px;
-}
-.cb-check input,
 .news-consent input {
   width: 18px;
   height: 18px;
   flex: none;
   margin: 0;
-}
-.cb-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.cb-chips button {
-  min-height: 34px;
-  min-width: 40px;
-  padding: 0 0.7rem;
-  border: 1px solid #d9dad3;
-  border-radius: 999px;
-  background: #fff;
-  font-size: 0.85rem;
-}
-.cb-chips button[aria-pressed="true"] {
-  background: var(--space);
-  border-color: var(--space);
-  color: #fff;
-}
-.cb-colors button {
-  min-width: 34px;
-  padding: 0;
-  display: grid;
-  place-items: center;
-}
-.cb-colors span {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  border: 1px solid rgb(0 0 0 / 0.15);
-}
-.cb-colors button[aria-pressed="true"] {
-  background: #fff;
-  box-shadow: 0 0 0 2px var(--brand);
-}
-.cb-range {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.9rem;
-}
-.cb-range input {
-  width: 140px;
-  accent-color: var(--brand);
-}
-.cb-sort {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-left: auto;
-  font-size: 0.9rem;
-}
-.cb-sort select {
-  min-height: 36px;
-  padding: 0 0.6rem;
-  border: 1px solid #d9dad3;
-  border-radius: 10px;
-  background: #fff;
-  font: inherit;
-}
-.cb-count {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin: 0.4rem 0 1rem;
-  color: #5e6461;
-  font-size: 0.9rem;
-}
-.cb-count button {
-  border: 0;
-  background: none;
-  color: var(--brand);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.cb-empty {
-  display: grid;
-  justify-items: center;
-  gap: 0.8rem;
-  padding: 3rem 1rem;
-  text-align: center;
-  color: #5e6461;
-}
-@media (max-width: 640px) {
-  .cb-sort {
-    margin-left: 0;
-  }
-  .cb-range input {
-    width: 110px;
-  }
 }
 
 /* 33. Discount code at checkout + admin */
@@ -4332,16 +4037,6 @@ dialog.privacy-center .pc-text a:focus-visible {
 }
 
 /* 37. Newsletter in the footer */
-.news-form {
-  display: grid;
-  gap: 0.5rem;
-  margin-top: 1rem;
-  max-width: 380px;
-}
-.news-form > label:first-child {
-  font-weight: 600;
-  color: #fff;
-}
 .news-row {
   display: flex;
   gap: 0.5rem;
@@ -4366,10 +4061,6 @@ dialog.privacy-center .pc-text a:focus-visible {
 }
 .news-done {
   color: #9ff0c9;
-}
-.news-error {
-  color: #fca5a5;
-  font-size: 0.85rem;
 }
 
 /* 40–43. About, Guides, Studio packages, service FAQ */
@@ -4943,20 +4634,6 @@ dialog.privacy-center .pc-text a:focus-visible {
 }
 
 /* Footer layout: brand + link columns on one row (columns counted in shell.tsx), newsletter and Back to top on their own row below. */
-.site-footer .footer-grid {
-  grid-template-columns: minmax(0, 1.5fr) repeat(var(--footer-cols, 2), minmax(0, 1fr));
-  gap: 2rem 2.5rem;
-  padding-bottom: 2.25rem;
-  align-items: start;
-}
-.site-footer .footer-brand {
-  gap: 0.9rem;
-}
-.site-footer .footer-col strong {
-  font-size: 0.95rem;
-  letter-spacing: 0.01em;
-  margin-bottom: 0.35rem;
-}
 
 /* Footer extras. */
 
@@ -4980,23 +4657,7 @@ dialog.privacy-center .pc-text a:focus-visible {
   flex: none;
   border-color: #3a3a37;
 }
-@media (max-width: 1024px) {
-  .site-footer .footer-grid {
-    grid-template-columns: repeat(min(var(--footer-cols, 2), 3), minmax(0, 1fr));
-  }
-  .site-footer .footer-brand {
-    grid-column: 1 / -1;
-  }
-  .site-footer .footer-brand p {
-    max-width: 48ch;
-  }
-}
 @media (max-width: 640px) {
-  .site-footer .footer-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem 1rem;
-    padding-bottom: 1.5rem;
-  }
   .footer-extra {
     flex-direction: column;
     align-items: stretch;
@@ -5020,9 +4681,6 @@ dialog.privacy-center .pc-text a:focus-visible {
 
 /* Phones: slimmer header (smaller logo, wordmark and EN/বাং switch) and a lighter bottom tab bar. Tap areas stay at least 40–44px. */
 @media (max-width: 640px) {
-  .site-header .header-row {
-    min-height: 50px;
-  }
   .site-header .brand {
     font-size: 0.82rem;
     gap: 0.4rem;
@@ -5041,11 +4699,6 @@ dialog.privacy-center .pc-text a:focus-visible {
   .site-header .header-actions .icon-button svg {
     width: 18px;
     height: 18px;
-  }
-  .site-header .language-switch button {
-    min-height: 26px;
-    padding: 0.22rem 0.45rem;
-    font-size: 0.75rem;
   }
   .bottom-bar {
     padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
@@ -5369,10 +5022,6 @@ dialog.privacy-center .pc-text a:focus-visible {
     font-size: clamp(1.25rem, 5.4vw, 1.9rem);
     overflow-wrap: anywhere;
   }
-  .v2-value-bn {
-    font-size: 0.85rem;
-    margin-top: 0.25rem;
-  }
   .v2-value-panel p {
     font-size: 0.92rem;
     line-height: 1.5;
@@ -5398,15 +5047,6 @@ dialog.privacy-center .pc-text a:focus-visible {
     align-self: flex-start;
     width: min(100%, 300px);
     max-width: 300px;
-  }
-  .news-form {
-    gap: 0.25rem;
-    margin-top: 0;
-    max-width: 300px;
-  }
-  .news-form > label:first-child {
-    font-size: 0.78rem;
-    line-height: 1.25;
   }
   .news-row {
     gap: 0.35rem;
@@ -5435,11 +5075,6 @@ dialog.privacy-center .pc-text a:focus-visible {
     height: 18px;
     flex: none;
     margin: 0;
-  }
-  .site-footer .footer-bottom {
-    gap: 0.4rem 1rem;
-    padding-block: 0.8rem 1rem;
-    font-size: 0.75rem;
   }
   .footer-tools {
     gap: 0.25rem 1rem;
@@ -6031,9 +5666,6 @@ dialog.privacy-center .pc-text a:focus-visible {
   .checkout-page {
     padding-block: 1.5rem 2.5rem;
   }
-  .checkout-grid {
-    gap: 1.25rem;
-  }
   .checkout-summary {
     padding: 1rem;
     gap: 0.6rem;
@@ -6077,51 +5709,13 @@ dialog.privacy-center .pc-text a:focus-visible {
 }
 
 /* ---- Compact product grids (online-shop density): more products visible at once, smaller text, photo never cropped. Service cards are not touched. ---- */
-.v2-grid-products,
-
-/* Category page grid and filters. */
-
-.category-grid {
+.v2-grid-products {
   grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
   gap: 14px;
 }
-.category-grid .card-copy {
-  padding-top: 0.6rem;
-}
-.category-grid .card-copy small {
-  font-size: 0.68rem;
-}
-.category-grid .card-copy h3 {
-  font-size: 0.9rem;
-  line-height: 1.25;
-  margin: 0.2rem 0 0.3rem;
-}
-.category-grid .card-copy p {
-  font-size: 0.75rem;
-  line-height: 1.35;
-  margin: 0 0 0.35rem;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.category-grid .card-copy .price-tag strong {
-  font-size: 0.95rem;
-}
-.category-grid .card-copy .price-tag s {
-  font-size: 0.72rem;
-}
-.category-grid .product-card-media .product-photo.has-photo {
-  aspect-ratio: 4 / 5;
-}
-.category-grid .product-card-media {
-  background: #fff;
-  border-radius: 14px;
-}
 @media (max-width: 640px) {
   /* Phones: three products across (two on very narrow screens), so five or six are on screen at once. */
-  .v2-grid-products,
-  .category-grid {
+  .v2-grid-products {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
   }
@@ -6171,43 +5765,9 @@ dialog.privacy-center .pc-text a:focus-visible {
     font-size: 0.625rem;
     padding: 0.1rem 0.4rem;
   }
-  .category-grid .product-card-media {
-    border-radius: 12px;
-  }
-  .category-grid .card-copy {
-    padding-top: 0.35rem;
-  }
-  .category-grid .card-copy small,
-  .category-grid .card-copy p,
-  .category-grid .card-arrow {
-    display: none;
-  }
-  .category-grid .card-copy h3 {
-    font-size: 0.75rem;
-    margin: 0 0 0.2rem;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    overflow-wrap: anywhere;
-  }
-  .category-grid .card-copy .price-tag {
-    gap: 0.2rem;
-  }
-  .category-grid .card-copy .price-tag strong {
-    font-size: 0.8125rem;
-  }
-  .category-grid .card-copy .price-tag s {
-    font-size: 0.72rem;
-  }
-  .category-grid .sample-badge {
-    font-size: 0.625rem;
-    padding: 0.1rem 0.4rem;
-  }
 }
 @media (max-width: 359px) {
-  .v2-grid-products,
-  .category-grid {
+  .v2-grid-products {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
