@@ -45,6 +45,8 @@ function thumbnail(image: HTMLImageElement): string | null {
   return canvas.toDataURL("image/png");
 }
 
+// The shelf pictures load only when the shelf comes near the screen (the browser's lazy loading).
+// They keep their full 300 px files: smaller copies looked softer on the shelf, so the size stays.
 export function StoreObject({source, label, fallback, fallbackLabel}: {
   source?: string | null; label?: string; fallback: string; fallbackLabel: string;
 }) {
@@ -54,7 +56,9 @@ export function StoreObject({source, label, fallback, fallbackLabel}: {
     if (!source || !ref.current) return;
     let active = true;
     const image = new Image();
-    image.crossOrigin = "anonymous";
+    // A photo from this site can be read by the canvas as it is. Asking for it in CORS mode would
+    // download it a second time when the same photo is also shown elsewhere on the page.
+    if (new URL(source, location.href).origin !== location.origin) image.crossOrigin = "anonymous";
     const load = () => {
       image.onload = () => {
         try {
@@ -62,7 +66,8 @@ export function StoreObject({source, label, fallback, fallbackLabel}: {
           if (active && url) setPhoto({source,url});
         } catch { /* A remote photo may disallow canvas access. Keep the supplied artwork. */ }
       };
-      image.src = source;
+      // The shelf draws photos at most 180 px wide, so a photo from this site comes as its 320 px copy.
+      image.src = source.startsWith("/api/") ? `${source}${source.includes("?") ? "&" : "?"}w=320` : source;
     };
     const observer = new IntersectionObserver(entries => {
       if (entries.some(e => e.isIntersecting)) { observer.disconnect(); load(); }
@@ -71,5 +76,16 @@ export function StoreObject({source, label, fallback, fallbackLabel}: {
     return () => { active = false; observer.disconnect(); image.onload = null; };
   }, [source]);
   const ready = photo && photo.source === source;
-  return <img ref={ref} className="object" width={100} height={100} src={ready ? photo.url : fallback} alt={ready ? label || "" : fallbackLabel} />;
+  return (
+    <img
+      ref={ref}
+      className="object"
+      width={100}
+      height={100}
+      loading="lazy"
+      decoding="async"
+      src={ready ? photo.url : fallback}
+      alt={ready ? label || "" : fallbackLabel}
+    />
+  );
 }
