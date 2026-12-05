@@ -226,6 +226,17 @@ export function CheckoutForm({
     trxId: string;
   } | null>(null);
 
+  /** Takes the visitor to the first choice group with nothing picked, centred so the sticky header can't cover it. */
+  function showMissingChoice(box: HTMLElement | null) {
+    const group = [...(box?.querySelectorAll<HTMLElement>("[role=radiogroup]") ?? [])].find(
+      g => !g.querySelector("[aria-checked=true]"),
+    );
+    const first = group?.querySelector<HTMLElement>("[role=radio]");
+    if (!first) return;
+    first.focus({ preventScroll: true });
+    first.scrollIntoView({ block: "center" });
+  }
+
   /** Moves past step n when its choices and fields are valid (the browser shows the first problem). */
   function next(n: number) {
     setError("");
@@ -235,10 +246,12 @@ export function CheckoutForm({
           ? "ডেলিভারির এলাকা বেছে নিন: ঢাকার ভেতরে না বাইরে।"
           : "Choose your delivery area: inside or outside Dhaka.",
       );
+      showMissingChoice(deliveryStep.current);
       return;
     }
     if (n === 2 && (!payType || !method)) {
       setError(bn ? "পেমেন্ট পদ্ধতি বেছে নিন।" : "Choose how to pay.");
+      showMissingChoice(paymentStep.current);
       return;
     }
     const box = (n === 1 ? deliveryStep : paymentStep).current;
