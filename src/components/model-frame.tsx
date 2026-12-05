@@ -20,8 +20,9 @@ const loadLibrary = () =>
     ),
   ));
 
-// A 3D model card starts loading when it is about one and a half screens away,
-// so the first view of the page does not wait for models the visitor has not reached yet.
+// A 3D model card starts loading when it is about one screen away, so the first view of the page
+// does not wait for models the visitor has not reached yet. On a large desktop window the Studio
+// cards sit about two and a half screens down, so they now start when the visitor scrolls, not at load.
 // The model itself (resolution, materials, animation, controls) is unchanged.
 export function ModelFrame({ src, title }: { src: string; title: string }) {
   const ref = useRef<HTMLIFrameElement>(null);
@@ -46,7 +47,7 @@ export function ModelFrame({ src, title }: { src: string; title: string }) {
           start();
         }
       },
-      { rootMargin: "150% 0px" },
+      { rootMargin: "100% 0px" },
     );
     observer.observe(frame);
     return () => {
