@@ -15,6 +15,7 @@ export function InquiryForm({
   brief = false,
   prefill,
   defaultType,
+  defaultService,
 }: {
   kind: Kind;
   productSlug?: string;
@@ -27,12 +28,16 @@ export function InquiryForm({
   prefill?: { name?: string; email?: string };
   /** Pre-selected project type for the brief (for example "software" from the Software page). */
   defaultType?: string;
+  /** Pre-selected "About" choice: a service page asks about its own service, so the lead reaches staff under it. */
+  defaultService?: string;
 }) {
   const { locale } = useLocale();
   const bn = locale === "bn";
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState("");
-  const [topic, setTopic] = useState("");
+  const [topic, setTopic] = useState(
+    defaultService && services.some(s => s.slug === defaultService) ? defaultService : "",
+  );
 
   // What to tell the visitor when the server reports a particular field as invalid.
 

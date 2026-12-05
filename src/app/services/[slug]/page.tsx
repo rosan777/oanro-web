@@ -177,7 +177,11 @@ export default async function ServicePage({ params }: Props) {
           label={bn ? "ফ্রি কল বুক করুন" : "Book a free call"}
           dialogLabel={bn ? "ফ্রি কল বুক করুন" : "Book a free call"}
         >
-          <InquiryForm kind="general" services={[{ slug: service.slug, title: copy.title }]} />
+          <InquiryForm
+            kind="general"
+            services={[{ slug: service.slug, title: copy.title }]}
+            defaultService={service.slug}
+          />
         </FormPopup>
         <Link href="/contact" className="button light-button">
           {bn ? "আপনার প্রজেক্ট নিয়ে কথা বলুন" : "Talk about your project"}
