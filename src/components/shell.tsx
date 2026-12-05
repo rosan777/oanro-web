@@ -238,7 +238,7 @@ export function Header({ config }: { config: SiteConfig }) {
                 href="/wishlist"
                 title={t("Wishlist", "পছন্দের তালিকা")}
                 aria-label={t(
-                  `Wishlist, ${wishlist.length} items`,
+                  `Wishlist, ${wishlist.length} ${wishlist.length === 1 ? "item" : "items"}`,
                   `পছন্দের তালিকা, ${wishlist.length}টি`,
                 )}
                 onClick={closeMenu}
@@ -252,7 +252,7 @@ export function Header({ config }: { config: SiteConfig }) {
                 type="button"
                 className="cart-trigger"
                 title={t("Open bag", "ব্যাগ খুলুন")}
-                aria-label={t(`Open bag, ${count} items`, `ব্যাগ খুলুন, ${count}টি আইটেম`)}
+                aria-label={t(`Open bag, ${count} ${count === 1 ? "item" : "items"}`, `ব্যাগ খুলুন, ${count}টি আইটেম`)}
                 onClick={() => {
                   closeMenu();
                   cartDialog.current?.showModal();

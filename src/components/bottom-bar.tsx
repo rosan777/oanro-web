@@ -43,7 +43,7 @@ export function BottomBar({ shop }: { shop: boolean }) {
         <button
           type="button"
           onClick={() => window.dispatchEvent(new Event("oanro-open-bag"))}
-          aria-label={t(`Bag, ${count} items`, `ব্যাগ, ${count}টি পণ্য`)}
+          aria-label={t(`Bag, ${count} ${count === 1 ? "item" : "items"}`, `ব্যাগ, ${count}টি পণ্য`)}
         >
           <span className="bb-icon">
             <ShoppingBag size={22} aria-hidden="true" />
