@@ -83,7 +83,7 @@ export const adminBangla: Record<string, string> = {
   "Homepage feature story (optional)": "হোমপেজ ফিচার স্টোরি (ঐচ্ছিক)",
   "Hover text (optional)": "হোভার লেখা (ঐচ্ছিক)",
   Icon: "আইকন",
-  "Import the 4 current services": "বর্তমান ৪টি সেবা আনুন",
+  "Import the 4 built-in services": "তৈরি করা ৪টি সেবা আনুন",
   "Inquiries by status": "অবস্থা অনুযায়ী ইনকোয়ারি",
   "Inside Dhaka (days)": "ঢাকার ভেতরে (দিন)",
   "Internal note": "অভ্যন্তরীণ নোট",
@@ -129,6 +129,8 @@ export const adminBangla: Record<string, string> = {
   "No products attached yet.": "এখনো কোনো পণ্য যুক্ত হয়নি।",
   "No products match.": "কোনো পণ্য মেলেনি।",
   "No sections yet.": "এখনো কোনো সেকশন নেই।",
+  "No services are showing on the storefront yet. Import the 4 built-in services to show and edit them, or add your own. Once any service exists, only published services are shown.":
+    "স্টোরফ্রন্টে এখনো কোনো সেবা দেখাচ্ছে না। তৈরি করা ৪টি সেবা আনলে সেগুলো দেখাবে আর বদলানো যাবে, অথবা নিজের সেবা যোগ করুন। কোনো সেবা থাকলে শুধু প্রকাশিত সেবাগুলোই দেখায়।",
   "No staff yet. Invite someone below.": "এখনো কোনো স্টাফ নেই। নিচে কাউকে আমন্ত্রণ জানান।",
   "No stories yet.": "এখনো কোনো খবর নেই।",
   Nobody: "কেউ না",

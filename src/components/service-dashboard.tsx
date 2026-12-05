@@ -158,8 +158,9 @@ export function ServiceDashboard({ initial }: { initial: OwnerServices }) {
       {!managed && (
         <div className="admin-callout">
           <p>
-            The storefront is showing the 4 built-in services. Import them to edit them, or add your
-            own. Once any service exists, only published services are shown.
+            {tr(
+              "No services are showing on the storefront yet. Import the 4 built-in services to show and edit them, or add your own. Once any service exists, only published services are shown.",
+            )}
           </p>
           <button
             type="button"
@@ -173,7 +174,7 @@ export function ServiceDashboard({ initial }: { initial: OwnerServices }) {
               )
             }
           >
-            {tr("Import the 4 current services")}
+            {tr("Import the 4 built-in services")}
           </button>
         </div>
       )}
