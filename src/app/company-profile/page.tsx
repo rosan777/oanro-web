@@ -35,6 +35,12 @@ export async function generateMetadata(): Promise<Metadata> {
       url: absoluteUrl(locale === "bn" ? "/bn/company-profile" : "/company-profile"),
       images: [DEFAULT_OG_IMAGE],
     },
+    twitter: {
+      card: "summary_large_image",
+      title: `OANRO ${c.title}`,
+      description: c.description,
+      images: [DEFAULT_OG_IMAGE.url],
+    },
   };
 }
 

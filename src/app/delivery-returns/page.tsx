@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import { requestLocale } from "@/lib/request-locale";
 import Link from "@/components/locale-link";
 import { LegalPage, type LegalSection } from "@/components/legal-page";
@@ -7,19 +7,26 @@ import { catalogDb } from "@/lib/store-products";
 import { formatPrice } from "@/lib/catalog";
 import { feeText } from "@/lib/delivery-fee";
 // Title and description follow the page language (/bn = Bangla) so both versions can rank.
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata(
+  _props: unknown,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const { locale } = await requestLocale();
-  return locale === "bn"
-    ? {
-        title: "ডেলিভারি, পেমেন্ট ও রিটার্ন",
-        description:
-          "OANRO-র ডেলিভারি চার্জ ও সময়, বিকাশ/নগদ ও ক্যাশ অন ডেলিভারি, বাতিল, রিটার্ন ও রিফান্ডের নিয়ম।",
-      }
-    : {
-        title: "Delivery, payment and returns",
-        description:
-          "Delivery charge and times, bKash/Nagad and cash on delivery, cancellations, returns and refunds at OANRO.",
-      };
+  const page =
+    locale === "bn"
+      ? {
+          title: "ডেলিভারি, পেমেন্ট ও রিটার্ন",
+          description:
+            "OANRO-র ডেলিভারি চার্জ ও সময়, বিকাশ/নগদ ও ক্যাশ অন ডেলিভারি, বাতিল, রিটার্ন ও রিফান্ডের নিয়ম।",
+        }
+      : {
+          title: "Delivery, payment and returns",
+          description:
+            "Delivery charge and times, bKash/Nagad and cash on delivery, cancellations, returns and refunds at OANRO.",
+        };
+  // Shared links show this page, not the home page.
+  const { openGraph, twitter } = await parent;
+  return { ...page, openGraph: { ...openGraph, ...page }, twitter: { ...twitter, ...page } };
 }
 export const dynamic = "force-dynamic";
 

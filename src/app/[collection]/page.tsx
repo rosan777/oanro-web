@@ -53,6 +53,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     [copy.headline, copy.description].filter(Boolean).join(". ") || fallback
   ).slice(0, 158);
   const path = `/${data.collection.slug}`;
+  const image =
+    data.items.find(p => p.image)?.image ||
+    mediaUrl(await getSiteContent(), "share") ||
+    "/images/campaign.png";
   return {
     title,
     description,
@@ -66,12 +70,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
       locale: bn ? "bn_BD" : "en_BD",
-      images: [
-        data.items.find(p => p.image)?.image ||
-          mediaUrl(await getSiteContent(), "share") ||
-          "/images/campaign.png",
-      ],
+      images: [image],
     },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }
 

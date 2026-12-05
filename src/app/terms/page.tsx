@@ -1,18 +1,25 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import { requestLocale } from "@/lib/request-locale";
 import { LegalPage, type LegalSection } from "@/components/legal-page";
 // Title and description follow the page language (/bn = Bangla) so both versions can rank.
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata(
+  _props: unknown,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const { locale } = await requestLocale();
-  return locale === "bn"
-    ? {
-        title: "ব্যবহারের শর্তাবলি",
-        description: "OANRO ওয়েবসাইট, পণ্যের তথ্য ও ইনকোয়ারি ব্যবহারের শর্তাবলি।",
-      }
-    : {
-        title: "Terms of use",
-        description: "The terms for using the OANRO website, product information and inquiries.",
-      };
+  const page =
+    locale === "bn"
+      ? {
+          title: "ব্যবহারের শর্তাবলি",
+          description: "OANRO ওয়েবসাইট, পণ্যের তথ্য ও ইনকোয়ারি ব্যবহারের শর্তাবলি।",
+        }
+      : {
+          title: "Terms of use",
+          description: "The terms for using the OANRO website, product information and inquiries.",
+        };
+  // Shared links show this page, not the home page.
+  const { openGraph, twitter } = await parent;
+  return { ...page, openGraph: { ...openGraph, ...page }, twitter: { ...twitter, ...page } };
 }
 
 // The terms, section by section: [heading, paragraphs] in English and in Bangla.
