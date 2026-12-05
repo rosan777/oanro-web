@@ -1,13 +1,16 @@
 import { Signature } from "@/components/signature";
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import Image from "next/image";
 import Link from "@/components/locale-link";
 import { requestLocale } from "@/lib/request-locale";
 import { getSiteContent } from "@/lib/site-content";
 import { pick, type TextKey } from "@/lib/site-content-data";
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata(
+  _props: unknown,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const { locale } = await requestLocale();
-  return locale === "bn"
+  const page = locale === "bn"
     ? {
         title: "OANRO সম্পর্কে",
         description:
@@ -18,6 +21,13 @@ export async function generateMetadata(): Promise<Metadata> {
         description:
           "Who OANRO is, what we do and how we work — thoughtfully chosen products and dependable technology.",
       };
+  // Shared links (Facebook, WhatsApp, X) show this page, not the home page.
+  const { openGraph, twitter } = await parent;
+  return {
+    ...page,
+    openGraph: { ...openGraph, ...page },
+    twitter: { ...twitter, ...page },
+  };
 }
 
 export default async function AboutPage() {

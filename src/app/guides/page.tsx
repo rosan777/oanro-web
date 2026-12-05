@@ -1,11 +1,14 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import Link from "@/components/locale-link";
 import { getSiteContent } from "@/lib/site-content";
 import { pick } from "@/lib/site-content-data";
 import { requestLocale } from "@/lib/request-locale";
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata(
+  _props: unknown,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const { locale } = await requestLocale();
-  return locale === "bn"
+  const page = locale === "bn"
     ? {
         title: "গাইড",
         description:
@@ -16,6 +19,13 @@ export async function generateMetadata(): Promise<Metadata> {
         description:
           "Simple guides from OANRO: caring for winter knitwear, choosing the right size online, and preparing for a website project.",
       };
+  // Shared links (Facebook, WhatsApp, X) show this page, not the home page.
+  const { openGraph, twitter } = await parent;
+  return {
+    ...page,
+    openGraph: { ...openGraph, ...page },
+    twitter: { ...twitter, ...page },
+  };
 }
 export default async function GuidesPage() {
   const { locale } = await requestLocale();

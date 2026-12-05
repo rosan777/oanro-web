@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import { ArrowUpRight, Check } from "lucide-react";
 import Link from "@/components/locale-link";
 import { currentSession } from "@/lib/access";
@@ -9,12 +9,21 @@ import { listClientProjects } from "@/lib/workspace-store";
 import { projectStatusLabel, projectTypeLabel } from "@/lib/workspace-labels";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = {
+const page = {
   title: "Client workspace",
   description:
     "Follow your OANRO Studio project: milestones, files, approvals and invoices in one place.",
-  robots: { index: false, follow: true },
 };
+// Shared links (Facebook, WhatsApp, X) show this page, not the home page.
+export async function generateMetadata(_props: unknown, parent: ResolvingMetadata): Promise<Metadata> {
+  const { openGraph, twitter } = await parent;
+  return {
+    ...page,
+    robots: { index: false, follow: true },
+    openGraph: { ...openGraph, ...page },
+    twitter: { ...twitter, ...page },
+  };
+}
 
 /** Workspace home: what it is for visitors, the client's projects once signed in. */
 export default async function WorkspaceHome() {

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import { requestLocale } from "@/lib/request-locale";
 import { Mail, Phone, MessageCircle } from "lucide-react";
 import { contactLinks, getSiteContent } from "@/lib/site-content";
@@ -8,9 +8,12 @@ import { ContactInquiry } from "@/components/contact-inquiry";
 import { currentSession } from "@/lib/access";
 import { projectTypes } from "@/lib/product-input";
 // Title and description follow the page language (/bn = Bangla) so both versions can rank.
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata(
+  _props: unknown,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const { locale } = await requestLocale();
-  return locale === "bn"
+  const page = locale === "bn"
     ? {
         title: "যোগাযোগ",
         description:
@@ -21,6 +24,13 @@ export async function generateMetadata(): Promise<Metadata> {
         description:
           "Ask OANRO about products, services or partnerships. Message us or send an inquiry.",
       };
+  // Shared links (Facebook, WhatsApp, X) show this page, not the home page.
+  const { openGraph, twitter } = await parent;
+  return {
+    ...page,
+    openGraph: { ...openGraph, ...page },
+    twitter: { ...twitter, ...page },
+  };
 }
 /** Contact and the project brief (approved design): the form is shown directly, with the brief questions. */
 export default async function ContactPage({
