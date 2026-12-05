@@ -382,6 +382,7 @@ html[data-appearance=dark] {color-scheme:dark}
 .o .home-continuity #studio .service-model-cards > li a {color:var(--print-ink)}
 .o .home-continuity #studio .service-model-cards > li > a span {color:var(--color-secondary-strong)}
 .o .home-continuity #studio .v2-process :is(strong,small,p) {color:var(--print-ink)}
+.o .home-continuity #studio .v2-process-detail {background:var(--surface);border-color:var(--line)}
 
 /* Keep the field, its text and its focus cue on the same theme surface. */
 .o .o-search,
@@ -580,3 +581,60 @@ html[data-appearance=system]:has(.home-continuity) {color-scheme:dark}
   background:var(--print-ink);
   color:var(--print-paper);
 }
+
+/* Checkout and order confirmation: every card keeps its own paper and ink in Light, Dark and System.
+   Older rules painted these cards #fff while their text followed the theme, so Dark showed white on white. */
+.o .o-checkout .checkout-area button {background:var(--surface);color:var(--print-ink);border-color:var(--line)}
+.o .o-checkout .checkout-area button small {color:var(--muted)}
+.o .o-checkout .checkout-area button[aria-checked=true] {background:color-mix(in srgb,var(--color-secondary-strong) 12%,var(--surface));border-color:var(--color-secondary-strong);box-shadow:inset 0 0 0 1px var(--color-secondary-strong);color:var(--print-ink)}
+.o .o-checkout .pay-methods .pay-method {background:color-mix(in srgb,var(--pc) 7%,var(--surface));border-color:color-mix(in srgb,var(--pc) 45%,var(--line));color:light-dark(var(--pc-dark),color-mix(in srgb,var(--pc) 45%,#fff))}
+.o .o-checkout .pay-methods .pay-method[aria-checked=true] {background:var(--pc-dark);border-color:var(--pc-dark);color:#fff;box-shadow:none}
+.o .o-checkout .pay-methods .pay-method.pay-cod {--pc-dark:#53386d}
+.o .o-checkout :is(.pay-instructions,.cod-box),.o .o-review,.o #main-content .checkout-done {background:var(--surface);color:var(--print-ink);border-color:var(--line)}
+.o .o-checkout :is(.pay-instructions,.cod-box) :is(h3,strong,dd),.o .o-review dd,.o #main-content .checkout-done h1 {color:var(--print-ink)}
+.o .o-checkout .pay-instructions dt,.o .o-review dt,.o #main-content .checkout-done p,.o .o-checkout .pay-hint {color:var(--muted)}
+.o .o-checkout .pay-instructions dl {background:color-mix(in srgb,var(--color-secondary-strong) 6%,var(--surface));border-color:var(--color-secondary-strong)}
+.o .o-checkout :is(.pay-notice,.checkout-warning) {background:color-mix(in srgb,var(--accent) 16%,var(--surface));border-left:4px solid var(--accent);color:var(--print-ink)}
+.o .o-checkout :is(.pay-notice,.checkout-warning) :is(p,span,strong) {color:inherit}
+.o .o-checkout .checkout-fields label {color:var(--print-ink)}
+.o .o-checkout .checkout-fields input[type=file] {color:var(--print-ink)}
+.o .o-checkout-steps li.active {color:var(--print-ink)}
+.o .o-checkout-steps li.active i {background:var(--print-ink);border-color:var(--print-ink);color:var(--print-paper)}
+.o .o-checkout-steps li.done {color:var(--color-secondary-strong)}
+.o .o-order-summary > small,.o .o-order-summary > small a {color:var(--muted)}
+.o .o-order-summary .checkout-code input {background:var(--surface);color:var(--print-ink);border-color:var(--line)}
+.o .o-order-summary .checkout-code input::placeholder,.o .o-checkout .checkout-fields :is(input,textarea)::placeholder {color:var(--muted);opacity:1}
+.o .o-checkout .consent-check {color:var(--print-ink)}
+.o .o-checkout .consent-check a {color:var(--color-secondary-strong)}
+.o #main-content :is(.o-checkout,.checkout-done) .brand-button {background:var(--action-fill);color:var(--action-ink);border-color:transparent}
+.o #main-content :is(.o-checkout,.checkout-done) .brand-button:not(:disabled):is(:hover,:focus-visible) {background:#e6d8f2;color:#302238;border-color:#967bab}
+.o #main-content :is(.o-checkout,.checkout-done) .brand-button:focus-visible {outline:2px solid var(--color-secondary-strong);outline-offset:3px}
+
+/* Account panels, product size guide and Studio pages: same paper-and-ink pairing as checkout. */
+.o #main-content .o-panel {background:var(--surface);color:var(--print-ink);border-color:var(--line)}
+.o #main-content .o-panel :is(h1,h2,h3,b,strong,label) {color:inherit}
+.o #main-content .o-panel :is(.o-muted,small) {color:var(--muted)}
+.o #main-content .o-panel .o-button.secondary {background:var(--surface);color:var(--print-ink);border-color:var(--line)}
+.o #main-content .o-preferences .lang-trigger {background:var(--surface);color:var(--print-ink)}
+.o #main-content .delete-account h2 {color:light-dark(#94221c,#ffb4aa)}
+.o .size-guide {background:var(--surface);color:var(--print-ink);border-color:var(--line)}
+.o .size-guide :is(th,td) {border-color:var(--line)}
+.o .size-guide p {color:var(--muted)}
+.o .o-saas-hero .o-integration-row > span {color:var(--print-ink)}
+.o .o-saas-hero .o-integration-row b {color:var(--color-secondary-strong)}
+.o #main-content .o-studio-hero .o-button.secondary {color:#f7f7f2!important;border-color:#b8b6bd!important;background:transparent!important}
+/* The values card on the home page stays dark in every appearance, so its text uses the dark pair of each token. */
+.o #main-content .v2-values .v2-eyebrow {color:#d6b9f3}
+.o #main-content .v2-values .v2-value-panel p {color:#c6c8cb}
+.o #main-content .v2-values .v2-value-panel p.v2-value-you {color:#d8c2ee}
+
+/* Admin: status words keep their meaning colour but switch to the readable pair on dark paper. */
+.o .admin-shell #main-content :is(.stat-card.is-bad strong,.stat-change.is-bad,.bar-value.is-bad,.cost-preview.is-bad,.permission-sensitive b) {color:light-dark(#b42318,#ffb4aa)}
+.o .admin-shell #main-content :is(.stat-change.is-good,.cost-preview.is-good) {color:light-dark(#12805c,color-mix(in srgb,#12805c 45%,#fff))}
+.o .admin-shell #main-content :is(.pub-bar b.is-out,.pub-state.is-out) {color:light-dark(#b45309,#ffe5ad)}
+.o .admin-shell #main-content :is(.pub-bar b.is-low,.pub-state.is-low) {color:light-dark(#a16207,#ffe5ad)}
+.o .admin-shell #main-content .pub-state {color:var(--color-secondary-strong)}
+.o .admin-shell .admin-side-brand small {color:var(--color-secondary-strong)}
+.o .admin-shell #main-content .trend-table thead th {background:var(--ad-head);color:var(--ad-text)}
+.o .admin-shell #main-content :is(.ce-bi small,.ce-label small) {color:var(--ad-muted)}
+.o .home-continuity #studio .v2-devices-note {color:var(--muted)}
