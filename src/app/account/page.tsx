@@ -22,7 +22,7 @@ import { claimInvite, getAccess } from "@/lib/rbac";
 import { listMyOrders } from "@/lib/order-store";
 import { getProfile } from "@/lib/profile-store";
 import { catalogDb } from "@/lib/store-products";
-import { requestLocale } from "@/lib/request-locale";
+import { requestLocale, signInPath } from "@/lib/request-locale";
 import { listAddresses } from "@/lib/address-store";
 import { listMyLeads } from "@/lib/lead-store";
 import { listClientInvoices, listClientProjects } from "@/lib/workspace-store";
@@ -62,7 +62,7 @@ export default async function AccountPage({
   searchParams: Promise<{ tab?: string }>;
 }) {
   const session = await currentSession();
-  if (!session) redirect("/sign-in");
+  if (!session) redirect(await signInPath());
   const db = catalogDb();
   const { locale } = await requestLocale();
   const bn = locale === "bn";

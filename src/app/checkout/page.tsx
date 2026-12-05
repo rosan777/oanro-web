@@ -6,13 +6,14 @@ import { catalogDb } from "@/lib/store-products";
 import { CheckoutForm } from "@/components/checkout-form";
 import { fullAddress, getProfile } from "@/lib/profile-store";
 import { listAddresses } from "@/lib/address-store";
+import { signInPath } from "@/lib/request-locale";
 export const metadata: Metadata = { title: "Checkout", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
 /** Checkout for signed-in shoppers, prefilled from their saved profile. Falls back to safe defaults if the database is slow. */
 export default async function CheckoutPage() {
   const session = await currentSession();
-  if (!session) redirect("/sign-in?next=/checkout");
+  if (!session) redirect(await signInPath("/checkout"));
   const db = catalogDb();
   const [numbers, profile, rules, addresses] = await Promise.all([
     getPaymentNumbers(db).catch(() => ({ bkash: "", nagad: "" })),

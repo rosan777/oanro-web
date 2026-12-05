@@ -7,13 +7,14 @@ import { claimInvite, getAccess } from "./rbac";
 import { catalogDb } from "./store-products";
 import type { Permission } from "./permissions";
 import { needsTwoFactorSetup } from "./two-factor-policy";
+import { signInPath } from "./request-locale";
 /**
  * For admin pages: sign-in redirect when signed out; 404 for anyone without the needed permission
  * (or with no admin access at all). Claims a pending staff invite on first visit.
  */
 export async function requireAdminPage(permission?: Permission | Permission[]) {
   const session = await currentSession();
-  if (!session) redirect("/sign-in");
+  if (!session) redirect(await signInPath());
   if (!session.user.emailVerified) notFound();
   const db = catalogDb();
   await claimInvite(db, session.user);

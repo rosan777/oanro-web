@@ -18,3 +18,13 @@ export function alternatesFor(path: string, locale: Locale) {
     languages: { en: path, bn: localePath(path, "bn"), "x-default": path },
   };
 }
+
+/**
+ * Where to send a signed-out visitor: the sign-in page in their language, coming back to `next` in the
+ * same language afterwards. English URLs are unchanged; Bangla visitors used to land on English /sign-in.
+ */
+export async function signInPath(next?: string) {
+  const { locale } = await requestLocale();
+  if (locale === "en") return next ? `/sign-in?next=${next}` : "/sign-in";
+  return `/bn/sign-in?next=${localePath(next ?? "/account", "bn")}`;
+}

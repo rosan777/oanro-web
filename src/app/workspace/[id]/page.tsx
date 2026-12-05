@@ -8,6 +8,7 @@ import { getPaymentNumbers } from "@/lib/order-store";
 import { storageAvailable } from "@/lib/file-storage";
 import { WorkspaceView, type WorkspaceData } from "@/components/workspace-view";
 import { needsTwoFactorSetup } from "@/lib/two-factor-policy";
+import { signInPath } from "@/lib/request-locale";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -25,7 +26,7 @@ export default async function WorkspaceProject({
 }) {
   const { id } = await params;
   const session = await currentSession();
-  if (!session) redirect(`/sign-in?next=/workspace/${id}`);
+  if (!session) redirect(await signInPath(`/workspace/${id}`));
   if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
   const db = catalogDb();
   let access = await getAccess(db, session.user.id);

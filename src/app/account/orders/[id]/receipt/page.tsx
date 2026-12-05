@@ -4,7 +4,7 @@ import { currentSession } from "@/lib/access";
 import { getAccess } from "@/lib/rbac";
 import { receiptOrder } from "@/lib/order-store";
 import { catalogDb } from "@/lib/store-products";
-import { requestLocale } from "@/lib/request-locale";
+import { requestLocale, signInPath } from "@/lib/request-locale";
 import { formatPrice } from "@/lib/catalog";
 import { formatDhaka } from "@/lib/dhaka-time";
 import { getSiteContent } from "@/lib/site-content";
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 export default async function ReceiptPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const session = await currentSession();
-  if (!session) redirect(`/sign-in?next=/account/orders/${id}/receipt`);
+  if (!session) redirect(await signInPath(`/account/orders/${id}/receipt`));
   if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
   const db = catalogDb();
   const access = await getAccess(db, session.user.id);
