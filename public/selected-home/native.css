@@ -75,3 +75,5 @@
 .home-continuity #studio-field {position:absolute;inset:0}
 .home-continuity #studio-field svg {position:sticky;top:0;height:100svh;min-height:520px}
 .home-continuity #studio-field {pointer-events:none}
+/* Tap targets: booking stage labels get a 32px hit area and the layer slider is 24px tall (WCAG 2.5.8). */
+.branch-labels{height:36px}.branch-labels button{top:0;min-height:32px;padding:0 4px}#explode{height:24px}

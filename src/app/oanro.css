@@ -2667,7 +2667,10 @@
     font-size: 23px;
   }
   .o .o-mobile-menu {
-    display: block;
+    display: grid;
+    place-items: center;
+    min-width: 40px;
+    min-height: 40px;
     margin-left: auto;
   }
   .o-header > nav {
