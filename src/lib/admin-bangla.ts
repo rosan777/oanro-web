@@ -405,9 +405,9 @@ export const adminBangla: Record<string, string> = {
   "Outside Dhaka (days, like 3-5)": "ঢাকার বাইরে (দিন, যেমন ৩-৫)",
   "Panel heading": "প্যানেলের শিরোনাম",
   Paragraph: "অনুচ্ছেদ",
+  "Payment confirmed": "পেমেন্ট নিশ্চিত হয়েছে",
   "Payment numbers saved. Customers now see these at checkout.":
     "পেমেন্ট নম্বর সংরক্ষিত। গ্রাহকরা এখন চেকআউটে এগুলো দেখবেন।",
-  "Payment successful": "পেমেন্ট সফল",
   "Photo processing is unavailable in this browser.": "এই ব্রাউজারে ছবি প্রসেস করা যায় না।",
   "Photo ready. Review and approve it before publishing.":
     "ছবি প্রস্তুত। প্রকাশের আগে দেখে অনুমোদন দিন।",

@@ -29,7 +29,7 @@ type Order = {
 
 const label = {
   pending: ["Waiting for payment check", "পেমেন্ট যাচাই চলছে"],
-  paid: ["Payment successful", "পেমেন্ট সফল"],
+  paid: ["Payment confirmed", "পেমেন্ট নিশ্চিত হয়েছে"],
   rejected: ["Payment not confirmed", "পেমেন্ট নিশ্চিত হয়নি"],
 } as const;
 

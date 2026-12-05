@@ -927,7 +927,7 @@ export function OrdersDashboard({
                               void call(
                                 "PATCH",
                                 { id: o.id, decision: "approve" },
-                                `${o.code} approved. The customer now sees "${tr("Payment successful")}".`,
+                                `${o.code} approved. The customer now sees "${tr("Payment confirmed")}".`,
                               );
                           }}
                         >

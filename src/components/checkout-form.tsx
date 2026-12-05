@@ -285,8 +285,8 @@ export function CheckoutForm({
         <h1>{bn ? "অর্ডার জমা হয়েছে" : "Order received"}</h1>
         <p>
           {bn
-            ? `অর্ডার নম্বর ${done.code}। আমরা আপনার পেমেন্ট যাচাই করছি। নিশ্চিত হলে আপনার অ্যাকাউন্টে "পেমেন্ট সফল" দেখাবে।`
-            : `Order ${done.code}. We're checking your payment. Once confirmed, your account will show "Payment successful".`}
+            ? `অর্ডার নম্বর ${done.code}। আমরা আপনার পেমেন্ট যাচাই করছি। নিশ্চিত হলে আপনার অ্যাকাউন্টে "পেমেন্ট নিশ্চিত হয়েছে" দেখাবে।`
+            : `Order ${done.code}. We're checking your payment. Once confirmed, your account will show "Payment confirmed".`}
         </p>
         {cod && (
           <p>
