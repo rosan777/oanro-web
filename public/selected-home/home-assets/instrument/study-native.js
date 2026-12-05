@@ -277,7 +277,7 @@ function build(){
    el('status').textContent=document.documentElement.lang==='bn'?'এখানে সরানোর জায়গা নেই। আগে পাশের অংশটা টেনে সরান।':`No room to move the ${parts[selected]} here. Drag a nearby component away first.`;
  };
  el('reset').onclick=()=>{showLid(false);home.forEach((p,i)=>units[i].position.set(...p));yaw=.16;pitch=.46;wire();resetBooking()};
- canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();visible=false;cancelAnimationFrame(raf);canvas.hidden=true;canvas.style.display='none';terminal.hidden=true;lidButton.hidden=true;redraw=()=>{};diagram()});resize()
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(signal.aborted)return;visible=false;cancelAnimationFrame(raf);canvas.hidden=true;canvas.style.display='none';terminal.hidden=true;lidButton.hidden=true;redraw=()=>{};diagram()});resize()
 }
 
 signal.addEventListener("abort",()=>clearTimeout(timer),{once:true});
