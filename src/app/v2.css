@@ -3753,7 +3753,8 @@ dialog.privacy-center .pc-text a:focus-visible {
   gap: 0.6rem;
   margin-top: 0.8rem;
 }
-.empty-state svg {
+/* Only the large bag icon; the arrow inside the button keeps its own size. */
+.empty-state > svg {
   width: 64px;
   height: 64px;
   padding: 16px;

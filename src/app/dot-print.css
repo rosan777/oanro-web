@@ -460,6 +460,7 @@ html[data-appearance=dark] {color-scheme:dark}
 /* Bind ink and fill together in every state, including controls inside dialogs. */
 .o { --action-fill: light-dark(#583971,#decaf0); --action-ink: light-dark(#fff,#302238); }
 .o :is(.o-quickview,.o-compare-actions,.cart-dialog) :is(.o-button:not(.secondary),.bag-checkout),
+.o .cart-dialog .brand-button,
 .o .o-tech-page .o-button:not(.secondary) {
   background:var(--action-fill)!important; color:var(--action-ink)!important; border-color:transparent!important;
 }
@@ -467,7 +468,7 @@ html[data-appearance=dark] {color-scheme:dark}
 .o .o-tech-page .o-button:not(:disabled):is(:hover,:focus-visible),
 .o .o-compare-actions .o-button:is(:hover,:focus-visible),
 .o .o-quickview .o-actions .o-button:not(:disabled):is(:hover,:focus-visible),
-.o .cart-dialog .bag-checkout:is(:hover,:focus-visible),
+.o .cart-dialog .brand-button:is(:hover,:focus-visible),
 .o .o-header-actions .lang-trigger:is(:hover,:focus-visible,[aria-expanded=true]) {
   background:#e6d8f2!important; color:#302238!important; border-color:#967bab!important;
   transform:none;

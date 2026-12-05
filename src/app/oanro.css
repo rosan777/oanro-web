@@ -8317,25 +8317,40 @@ dialog.privacy-center .pc-inner {
 }
 .o .cart-dialog .bag-item {
   display: grid;
-  grid-template-columns: 78px 1fr;
+  grid-template-columns: 78px minmax(0, 1fr);
+  align-items: start;
   gap: 14px;
   padding: 14px 0;
   border-bottom: 1px solid var(--o-line);
 }
+/* One line above the subtotal: the total row draws it. */
+.o .cart-dialog .bag-item:last-child {
+  border-bottom: 0;
+}
+/* The photo fills its 78px column instead of the 92px used elsewhere, so it never touches the text. */
 .o .cart-dialog .bag-item .product-photo {
+  width: 100%;
+  height: auto;
   border-radius: 8px;
   background-color: #f0efeb;
   aspect-ratio: 1;
 }
 .o .cart-dialog .bag-item a {
+  display: block;
   color: var(--o-ink);
   font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
 }
+.o .cart-dialog .bag-item small {
+  margin-top: 2px;
+}
+/* Minus, count and plus sit together; remove stands apart at the right edge. */
 .o .cart-dialog .quantity-controls {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 4px;
-  margin-top: 8px;
+  gap: 6px;
+  margin-top: 10px;
 }
 .o .cart-dialog .quantity-controls button {
   display: grid;
@@ -8343,8 +8358,17 @@ dialog.privacy-center .pc-inner {
   width: 36px;
   height: 36px;
   border: 1px solid #c9c8bd;
-  border-radius: 7px;
+  border-radius: 8px;
   background: #fff;
+}
+.o .cart-dialog .quantity-controls span {
+  min-width: 28px;
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.o .cart-dialog .quantity-controls button:last-child {
+  margin-left: auto;
 }
 .o .cart-dialog .bag-total {
   display: flex;
