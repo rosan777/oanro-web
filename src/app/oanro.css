@@ -5801,6 +5801,10 @@
 }
 
 /* My account. */
+/* The two-column layout uses the page width like checkout; the old 820px cap (globals.css) squeezed it. */
+.o-section.account-page {
+  max-width: none;
+}
 .o-account-layout {
   display: grid;
   grid-template-columns: 270px 1fr;
