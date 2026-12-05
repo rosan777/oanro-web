@@ -74,6 +74,11 @@ body:has(.float-wa) .asst-launcher {
   body:has(.float-wa) .asst-launcher {
     bottom: calc(120px + env(safe-area-inset-bottom));
   }
+  /* Room at the page end: the footer's last row (Privacy settings) can scroll above the rocket
+     instead of ending under it. Bottom bar 54px + rocket 50px + gap. */
+  body:has(.bottom-bar):has(.asst-launcher:not([hidden])) {
+    padding-bottom: calc(112px + env(safe-area-inset-bottom));
+  }
   /* On phones the cookie notice spans the width; the assistant waits until the visitor has answered it. */
   body:has(dialog.privacy-center[open]) .asst-launcher {
     display: none;
