@@ -1,5 +1,5 @@
-import * as T from './vendor/three.module.min.js';
-import {RoundedBoxGeometry} from './vendor/RoundedBoxGeometry.js';
+import * as T from '/vendor/three-0.180.0/three.module.min.js';
+import {RoundedBoxGeometry} from '/vendor/three-0.180.0/RoundedBoxGeometry.js';
 const el=id=>document.getElementById(id), area=el('scene'), reduced=matchMedia('(prefers-reduced-motion:reduce)');
 const parts=['Laptop','Identity gateway','Application server','Transaction store'];
 const descriptions=['The browser submits the selected slot with request key R-041. The screen follows this same booking throughout the trace.','The gateway verifies the session signature, checks its expiry and passes the verified identity to the application.','The booking service checks slot availability and starts a transaction. A repeated key resolves to the original booking.','The layers represent the write-ahead log, booking row, outbox row and durable commit. Separation is a logical cutaway of the transaction.'];

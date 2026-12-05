@@ -1,5 +1,5 @@
-import * as T from './vendor/three.module.min.js';
-import {RoundedBoxGeometry} from './vendor/RoundedBoxGeometry.js';
+import * as T from '/vendor/three-0.180.0/three.module.min.js';
+import {RoundedBoxGeometry} from '/vendor/three-0.180.0/RoundedBoxGeometry.js';
 export function mount(root, signal) {
 const el=id=>document.getElementById(id), area=el('scene'), reduced=matchMedia('(prefers-reduced-motion:reduce)');
 const parts=['Laptop','Identity gateway','Application server','Transaction store'];

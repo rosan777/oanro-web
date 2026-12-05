@@ -60,6 +60,12 @@ const nextConfig: NextConfig = {
           { key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" },
         ],
       },
+      // The 3D library sits in a folder named after its version (a new version gets a new folder),
+      // so browsers can keep it for a year and every 3D model on every page reuses one download.
+      {
+        source: "/vendor/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
     ];
   },
 };

@@ -70,7 +70,7 @@ function showStill() {
 }
 canvas.addEventListener("webglcontextlost", showStill);
 try {
-  const T = await import("./three.module.min.js");
+  const T = await import("/vendor/three-0.180.0/three.module.min.js");
   const renderer = new T.WebGLRenderer({canvas, alpha:true, antialias:true});
   renderer.setPixelRatio(Math.min(3, Math.max(devicePixelRatio, 1.5)));
   const scene = new T.Scene(), group = new T.Group();
@@ -85,7 +85,7 @@ try {
   const metal = 0x8398a7, dark = 0x263746, violet = 0xc4a8e6;
   const mint = 0x92d4bb, gold = 0xe6b765, white = 0xe5ebf1;
   const material = new Map();
-  const {RoundedBoxGeometry} = await import("./RoundedBoxGeometry.js");
+  const {RoundedBoxGeometry} = await import("/vendor/three-0.180.0/RoundedBoxGeometry.js");
   function mesh(geometry, color, parent, x, y, z) {
     if (!material.has(color)) {
       material.set(color, new T.MeshStandardMaterial({color, roughness:.42, metalness:.24}));

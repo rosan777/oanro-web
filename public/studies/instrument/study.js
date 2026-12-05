@@ -1,5 +1,5 @@
-import * as T from './three.module.min.js';
-import {RoundedBoxGeometry} from './RoundedBoxGeometry.js';
+import * as T from '/vendor/three-0.180.0/three.module.min.js';
+import {RoundedBoxGeometry} from '/vendor/three-0.180.0/RoundedBoxGeometry.js';
 const el=id=>document.getElementById(id), area=el('scene'), reduced=matchMedia('(prefers-reduced-motion:reduce)');
 const bn = new URLSearchParams(location.search).get("lang") === "bn";
 const labels = {
