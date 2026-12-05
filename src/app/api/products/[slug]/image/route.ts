@@ -7,6 +7,7 @@ import { catalogDb } from "@/lib/store-products";
 import { imageData } from "@/lib/pulse-thumbnail";
 import { slugPattern } from "@/lib/product-input";
 import { imageCacheControl } from "@/lib/image-cache";
+import { resizedPhoto } from "@/lib/image-resize";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 // Serves owner-uploaded photos for published products only. URLs carry ?v=<updatedAt> so caching is safe.
@@ -48,11 +49,12 @@ export async function GET(request: Request, context: { params: Promise<{ slug: s
     // Re-check the stored bytes really are the claimed image type before serving them (throws otherwise).
 
     imageData(bytes, match[1]);
-    return new Response(new Uint8Array(bytes), {
+    const body = await resizedPhoto(bytes, match[1], request);
+    return new Response(new Uint8Array(body), {
       headers: {
         ...headers,
         "Content-Type": match[1],
-        "Content-Length": String(bytes.length),
+        "Content-Length": String(body.length),
         "Cache-Control": imageCacheControl(request),
       },
     });

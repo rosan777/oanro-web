@@ -35,6 +35,7 @@ import { NewsletterSignup } from "./site-extras";
 import { useFeature, useSiteContent, useText } from "./site-content-context";
 import { SocialLinks } from "./social-icon";
 import { mediaUrl } from "@/lib/site-content-data";
+import { photoSrcSet } from "@/lib/photo-sizes";
 import { LanguageSwitch, Localized, RegionPicker, useLocale } from "./locale";
 
 /** A product picture: the owner's photo when there is one, otherwise the matching area of the sample sprite. */
@@ -60,6 +61,11 @@ export function ProductPhoto({
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={image}
+          // Cards and lists get the copy that fits the space the photo takes on screen ("auto"), so it
+          // stays as sharp as before with fewer bytes. Browsers without "auto" use the full-width rule,
+          // which picks the original as before. The main photo at the top of a product page stays the original.
+          srcSet={priority ? undefined : photoSrcSet(image)}
+          sizes={priority ? undefined : "auto, 100vw"}
           alt={label}
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : undefined}
