@@ -137,7 +137,7 @@ export default async function StudioPage() {
               </span>
               <h3><Link href={`/services/${s.slug}`}>{bn && s.bn ? s.bn.title : s.title}</Link></h3>
               <p>{bn && s.bn ? s.bn.text : s.text}</p>
-              <ServiceModel slug={s.slug} bn={bn} compact />
+              <ServiceModel slug={s.slug} bn={bn} compact name={bn && s.bn ? s.bn.title : s.title} />
             </article>
           ))}
         </div>

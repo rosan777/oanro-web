@@ -566,7 +566,7 @@ export function StudioTerminal() {
                   {bn && s.bn ? s.bn.title : s.title}
                   <span>{t("Get a quote", "কোট নিন")} →</span>
                 </Link>
-                <ServiceModel slug={s.slug} bn={bn} compact />
+                <ServiceModel slug={s.slug} bn={bn} compact name={bn && s.bn ? s.bn.title : s.title} />
               </li>
             ))}
           </ul>
