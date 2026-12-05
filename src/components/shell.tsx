@@ -651,16 +651,20 @@ export function Footer({ config, appearance }: { config: SiteConfig; appearance:
               aria-labelledby={`footer-${g.id}`}
               className={openGroup === g.id ? "is-open" : ""}
             >
+              {/* The group name is written once (in the heading). The phone toggle shows it from
+                  data-label and takes its name from the heading, so search results and screen
+                  readers no longer see "Store Store". */}
               <h3 id={`footer-${g.id}`}>
-                <span className="o-footer-heading">{g.title}</span>
+                <span className="o-footer-heading" id={`footer-${g.id}-name`}>{g.title}</span>
                 <button
                   type="button"
                   className="o-footer-toggle"
+                  data-label={g.title}
+                  aria-labelledby={`footer-${g.id}-name`}
                   aria-expanded={openGroup === g.id}
                   aria-controls={`footer-${g.id}-links`}
                   onClick={() => setOpenGroup(openGroup === g.id ? null : g.id)}
                 >
-                  {g.title}
                   <ChevronDown size={16} aria-hidden="true" />
                 </button>
               </h3>

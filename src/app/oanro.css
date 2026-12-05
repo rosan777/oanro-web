@@ -6665,6 +6665,10 @@
 .o-footer-toggle {
   display: none !important;
 }
+/* The phone toggle shows the group name from data-label, so the name is written once in the page. */
+.o-footer-toggle::before {
+  content: attr(data-label);
+}
 .o-footer-links {
   display: grid;
   gap: 4px;
