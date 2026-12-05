@@ -72,8 +72,23 @@ export async function listStorefrontServices(db: CatalogDb): Promise<Service[]> 
       : null,
     bn: r.titleBn
       ? { title: r.titleBn, text: r.summaryBn || r.summaryEn, detail: r.detailBn || r.detailEn }
-      : null,
+      : builtInBangla(r),
   }));
+}
+
+/**
+ * Services imported from the built-in list used to arrive without their Bangla copy, so Bangla pages showed
+ * English names. While a row still has the built-in English text, use the built-in Bangla for that text.
+ * Anything the owner has rewritten in English stays as written.
+ */
+function builtInBangla(r: { slug: string; titleEn: string; summaryEn: string; detailEn: string }) {
+  const demo = demoServices.find(d => d.slug === r.slug);
+  if (!demo?.bn || demo.title !== r.titleEn) return null;
+  return {
+    title: demo.bn.title,
+    text: demo.text === r.summaryEn ? demo.bn.text : r.summaryEn,
+    detail: demo.detail === r.detailEn ? demo.bn.detail : r.detailEn,
+  };
 }
 export async function publishedServiceImage(db: CatalogDb, slug: string) {
   const [row] = await db
@@ -202,11 +217,14 @@ export async function importDemoServices(db: CatalogDb, actorId: string) {
         slug: s.slug,
         status: "published" as const,
         titleEn: s.title,
+        titleBn: s.bn?.title ?? "",
         word: s.word,
         categoryEn: s.title,
         categoryBn: categoryBn(s.title),
         summaryEn: s.text,
+        summaryBn: s.bn?.text ?? "",
         detailEn: s.detail,
+        detailBn: s.bn?.detail ?? "",
         displayOrder: index * 10,
         createdBy: actorId,
         updatedBy: actorId,

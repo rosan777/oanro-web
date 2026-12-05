@@ -8,7 +8,7 @@ import { getStoreServices } from "@/lib/store-products";
 import { alternatesFor, requestLocale } from "@/lib/request-locale";
 import { localePath } from "@/lib/locale-path";
 import { serviceGuide } from "@/lib/seo-copy";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteUrl, DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { siteUrl } from "@/lib/site-url";
 import { JsonLd } from "@/components/json-ld";
 import { getSiteContent } from "@/lib/site-content";
@@ -39,9 +39,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const copy = copyFor(service, bn);
   const title = bn
     ? `${copy.title} – বিশ্বজুড়ে সেবা`
-    : `${copy.title} Services for Clients Worldwide`;
+    : `${copy.title} services for clients worldwide`;
   const description = ([copy.text, copy.detail].filter(Boolean).join(" ") || title).slice(0, 158);
   const path = `/services/${service.slug}`;
+  // The service's own photo, else the owner's share picture, else the built-in one; sizes only where known.
+  const shared = mediaUrl(await getSiteContent(), "share");
+  const image = service.image
+    ? { url: service.image, alt: copy.title }
+    : shared
+      ? { url: shared, width: 1200, height: 630, alt: copy.title }
+      : { ...DEFAULT_OG_IMAGE, alt: copy.title };
   return {
     title,
     description,
@@ -53,10 +60,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
       locale: bn ? "bn_BD" : "en_BD",
-      images: [
-        service.image || mediaUrl(await getSiteContent(), "share") || "/images/campaign.png",
-      ],
+      images: [image],
     },
+    twitter: { card: "summary_large_image", title, description, images: [image.url] },
   };
 }
 

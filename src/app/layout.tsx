@@ -121,6 +121,7 @@ export async function generateMetadata(): Promise<Metadata> {
     ? { url: shared, width: 1200, height: 630, alt: SITE_NAME }
     : DEFAULT_OG_IMAGE;
   const bn = locale === "bn";
+  const alternates = alternatesFor(path, locale);
   const title = bn ? DEFAULT_TITLE_BN : DEFAULT_TITLE,
     description = bn ? DEFAULT_DESCRIPTION_BN : DEFAULT_DESCRIPTION;
   return {
@@ -130,10 +131,12 @@ export async function generateMetadata(): Promise<Metadata> {
     applicationName: SITE_NAME,
     icons: { icon: "/logo.svg" },
     // Every page gets its canonical URL and EN/BN hreflang links here unless it sets its own.
-    alternates: alternatesFor(path, locale),
+    alternates,
     openGraph: {
       type: "website",
       siteName: SITE_NAME,
+      // The shared link points at the page itself (same address as its canonical).
+      url: alternates.canonical,
       locale: bn ? "bn_BD" : "en_BD",
       alternateLocale: [bn ? "en_BD" : "bn_BD"],
       title,
